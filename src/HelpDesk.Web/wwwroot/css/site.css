@@ -272,6 +272,18 @@ textarea:focus-visible,
 
 .form-check input { width: 18px; height: 18px; }
 
+.fieldset-box {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px 4px;
+  margin: 0 0 18px;
+}
+
+.fieldset-box legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+
 .field-error {
   display: block;
   color: var(--danger-text);

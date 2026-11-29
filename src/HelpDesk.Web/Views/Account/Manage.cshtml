@@ -1,0 +1,50 @@
+@model ChangePasswordViewModel
+@{
+    ViewData["Title"] = "Moje konto";
+}
+
+<section aria-labelledby="manage-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="manage-heading">Moje konto — @Model.DisplayName</h1>
+      <p class="muted">@Model.Email • Role: <strong>@string.Join(", ", Model.Roles)</strong></p>
+    </div>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+      <button type="submit" class="btn btn-outline">Wyloguj się</button>
+    </form>
+  </div>
+
+  <div class="panel" style="max-width: 560px;">
+    <h2>Zmiana własnego hasła</h2>
+    <p class="muted">Hasło musi mieć co najmniej 8 znaków oraz zawierać małą i wielką literę, cyfrę i znak specjalny.</p>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+      <div class="alert alert-danger" role="alert">
+        <div asp-validation-summary="All"></div>
+      </div>
+    }
+
+    <form asp-controller="Account" asp-action="Manage" method="post" novalidate>
+      <div class="form-group">
+        <label asp-for="CurrentPassword"></label>
+        <input asp-for="CurrentPassword" type="password" autocomplete="current-password" />
+        <span asp-validation-for="CurrentPassword" class="field-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label asp-for="NewPassword"></label>
+        <input asp-for="NewPassword" type="password" autocomplete="new-password" />
+        <span asp-validation-for="NewPassword" class="field-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label asp-for="ConfirmNewPassword"></label>
+        <input asp-for="ConfirmNewPassword" type="password" autocomplete="new-password" />
+        <span asp-validation-for="ConfirmNewPassword" class="field-error"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Zmień hasło</button>
+    </form>
+  </div>
+</section>

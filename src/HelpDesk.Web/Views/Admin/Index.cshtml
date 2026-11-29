@@ -7,11 +7,11 @@
   <p class="muted">Sama rola Administrator służy do zarządzania kontami, rolami i słownikiem kategorii — bez wglądu w treść zgłoszeń.</p>
 
   <div class="kpi-grid">
-    <div class="kpi-card">
+    <a class="kpi-card kpi-card-link" asp-controller="Users" asp-action="Index">
       <span class="badge badge-new">Konta</span>
       <div class="kpi-value">@ViewData["UsersCount"]</div>
-      <div class="muted">Wszystkie konta w systemie (zarządzanie w Etapie 5)</div>
-    </div>
+      <div class="kpi-action">Zarządzaj kontami i rolami →</div>
+    </a>
     <a class="kpi-card kpi-card-link" asp-controller="Categories" asp-action="Index">
       <span class="badge badge-resolved">Kategorie</span>
       <div class="kpi-value">@ViewData["ActiveCategoriesCount"]</div>

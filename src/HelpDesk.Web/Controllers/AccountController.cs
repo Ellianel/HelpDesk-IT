@@ -1,5 +1,6 @@
 using HelpDesk.Web.Models;
 using HelpDesk.Web.Security;
+using HelpDesk.Web.Services;
 using HelpDesk.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -110,6 +111,75 @@ public class AccountController(
             "Success");
 
         return RedirectToAction(nameof(Login));
+    }
+
+    [HttpGet]
+    [Authorize]
+    public async Task<IActionResult> Manage()
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user is null)
+        {
+            return Challenge();
+        }
+
+        var roles = await userManager.GetRolesAsync(user);
+        return View(new ChangePasswordViewModel
+        {
+            DisplayName = user.DisplayName,
+            Email = user.Email ?? user.UserName ?? string.Empty,
+            Roles = roles.OrderBy(r => r).ToList()
+        });
+    }
+
+    [HttpPost]
+    [Authorize]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Manage(ChangePasswordViewModel model)
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user is null)
+        {
+            return Challenge();
+        }
+
+        var roles = await userManager.GetRolesAsync(user);
+        model.DisplayName = user.DisplayName;
+        model.Email = user.Email ?? user.UserName ?? string.Empty;
+        model.Roles = roles.OrderBy(r => r).ToList();
+
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var result = await userManager.ChangePasswordAsync(user, model.CurrentPassword, model.NewPassword);
+        if (!result.Succeeded)
+        {
+            logger.LogWarning(
+                "SecurityEvent={Event} UserId={UserId} Outcome={Outcome}",
+                "PasswordChange",
+                user.Id,
+                "Failed");
+
+            foreach (var error in UserManagementService.TranslateIdentityErrors(result.Errors))
+            {
+                ModelState.AddModelError(string.Empty, error);
+            }
+
+            return View(model);
+        }
+
+        await signInManager.RefreshSignInAsync(user);
+
+        logger.LogInformation(
+            "SecurityEvent={Event} UserId={UserId} Outcome={Outcome}",
+            "PasswordChange",
+            user.Id,
+            "Success");
+
+        TempData["SuccessMessage"] = "Hasło zostało pomyślnie zmienione.";
+        return RedirectToAction(nameof(Manage));
     }
 
     [HttpGet]

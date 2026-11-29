@@ -28,11 +28,13 @@
           if (User.IsInRole(AppRoles.Admin))
           {
             <a asp-controller="Admin" asp-action="Index">Administracja</a>
+            <a asp-controller="Users" asp-action="Index">Konta</a>
             <a asp-controller="Categories" asp-action="Index">Kategorie</a>
           }
+          <a asp-controller="Account" asp-action="Manage">Moje konto</a>
           <a asp-controller="Home" asp-action="Info">Informacje</a>
           <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
-            <button type="submit" class="nav-btn">Wyloguj (@User.Identity.Name)</button>
+            <button type="submit" class="nav-btn">Wyloguj</button>
           </form>
         }
         else

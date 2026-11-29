@@ -1,0 +1,61 @@
+@model EditUserViewModel
+@{
+    ViewData["Title"] = "Edycja konta";
+}
+
+<section class="panel" style="max-width: 640px;" aria-labelledby="edit-user-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="edit-user-heading">Edycja konta użytkownika</h1>
+      <p class="muted">@Model.Email</p>
+    </div>
+    <a class="btn btn-outline" asp-controller="Users" asp-action="Index">← Lista kont</a>
+  </div>
+
+  @if (Model.OpenAssignedTicketsCount > 0)
+  {
+    <div class="alert alert-warning">
+      Ten użytkownik ma aktualnie <strong>@Model.OpenAssignedTicketsCount</strong> nierozwiązanych przypisanych zgłoszeń.
+      Nie można go dezaktywować ani odebrać mu roli „Pracownik helpdesku” przed ich rozwiązaniem.
+    </div>
+  }
+
+  @if (!ViewData.ModelState.IsValid)
+  {
+    <div class="alert alert-danger" role="alert">
+      <div asp-validation-summary="All"></div>
+    </div>
+  }
+
+  <form asp-controller="Users" asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+      <label asp-for="DisplayName"></label>
+      <input asp-for="DisplayName" maxlength="80" />
+      <span asp-validation-for="DisplayName" class="field-error"></span>
+    </div>
+
+    <fieldset class="fieldset-box">
+      <legend>Role użytkownika (wybierz co najmniej jedną)</legend>
+      @foreach (var role in AppRoles.All)
+      {
+        var isChecked = Model.SelectedRoles.Contains(role);
+        <div class="form-check">
+          <input type="checkbox" id="role-@role" name="SelectedRoles" value="@role" checked="@isChecked" />
+          <label for="role-@role">@role</label>
+        </div>
+      }
+    </fieldset>
+
+    <div class="form-check">
+      <input asp-for="IsActive" type="checkbox" />
+      <label asp-for="IsActive"></label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+      <a class="btn btn-outline" asp-controller="Users" asp-action="Index">Anuluj</a>
+    </div>
+  </form>
+</section>
