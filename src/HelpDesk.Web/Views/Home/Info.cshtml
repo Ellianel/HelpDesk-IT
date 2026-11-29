@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Informacje, dostępność i prywatność";
+}
+
+<article class="panel">
+  <h1>Informacje o aplikacji HelpDesk IT</h1>
+  <p>
+    <strong>HelpDesk IT</strong> jest demonstracyjną aplikacją zaliczeniową (ASP.NET Core MVC, .NET 10, SQL Server)
+    do obsługi zgłoszeń informatycznych w małej organizacji. Aplikacja działa na danych fikcyjnych i nie jest wdrożona produkcyjnie.
+  </p>
+  <p class="muted">
+    Wersja aplikacji: <strong>@ViewData["AppVersion"]</strong> • Commit: <code>@ViewData["AppCommit"]</code>
+  </p>
+
+  <h2 id="dostepnosc">Deklaracja dostępności (wzorcowa)</h2>
+  <p>
+    Interfejs projektowany jest z celem zgodności z wytycznymi <strong>WCAG 2.2 AA</strong> i uczelnianą listą kontrolną
+    (pełna obsługa klawiaturą, widoczny fokus, tekstowe etykiety i komunikaty błędów, kontrast ≥ 4,5:1,
+    brak polegania wyłącznie na kolorze, skalowanie do 200% i układ responsywny od 320–360 px).
+    W aplikacji demonstracyjnej niniejszy opis ma charakter edukacyjny i nie stanowi urzędowej deklaracji zgodności z ustawą.
+  </p>
+  <ul>
+    <li><strong>Skróty klawiaturowe:</strong> standardowa nawigacja <code>Tab</code> / <code>Shift+Tab</code>, <code>Enter</code> / <code>Spacja</code> oraz odnośnik „Przejdź do treści głównej” na początku każdej strony.</li>
+    <li><strong>Ustawienia dostępności:</strong> przyciski <em>Kontrast</em>, <em>A+</em> i <em>Domyślne</em> w pasku górnym działają z klawiatury i zapisują wybór lokalnie w przeglądarce.</li>
+  </ul>
+
+  <h2 id="prywatnosc">Prywatność i pliki cookies</h2>
+  <p>
+    Aplikacja wykorzystuje wyłącznie <strong>niezbędne techniczne pliki cookie</strong>:
+  </p>
+  <ul>
+    <li><code>HelpDesk.Auth</code> — utrzymanie sesji zalogowanego użytkownika (<code>HttpOnly</code>, <code>SameSite=Lax</code>).</li>
+    <li><code>HelpDesk.Antiforgery</code> — ochrona formularzy przed atakami CSRF (<code>HttpOnly</code>).</li>
+  </ul>
+  <p>
+    Preferencje wysokiego kontrastu i wielkości tekstu przechowywane są wyłącznie w pamięci lokalnej przeglądarki (<code>localStorage</code>).
+    Aplikacja nie używa plików cookie marketingowych ani zewnętrznych skryptów śledzących.
+    W zgłoszeniach nie należy wpisywać haseł ani danych poufnych.
+  </p>
+</article>

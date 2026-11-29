@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 760" width="1180" height="760">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .tbl { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; rx: 6; }
+      .tbl-hdr { fill: #1e3a8a; }
+      .tbl-hdr-id { fill: #334155; }
+      .tbl-hdr-txt { font: 700 14px "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .tbl-sub { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #cbd5e1; }
+      .col-pk { font: 700 12px "Consolas", "Segoe UI", monospace; fill: #b45309; }
+      .col-fk { font: 700 12px "Consolas", "Segoe UI", monospace; fill: #1d4ed8; }
+      .col-uq { font: 700 12px "Consolas", "Segoe UI", monospace; fill: #15803d; }
+      .col-name { font: 600 12px "Consolas", "Segoe UI", monospace; fill: #0f172a; }
+      .col-type { font: 400 11.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .sep { stroke: #e2e8f0; stroke-width: 1; }
+      .rel { stroke: #1e293b; stroke-width: 1.8; fill: none; }
+      .rel-opt { stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 6,4; fill: none; }
+      .rel-lbl { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .rel-sub { font: 400 10.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .card { font: 700 12px "Segoe UI", Arial, sans-serif; fill: #1e3a8a; }
+      .note-box { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; rx: 8; }
+      .note-bold { font: 700 12px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .note-txt { font: 400 11.8px "Segoe UI", Arial, sans-serif; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1180" height="760"/>
+
+  <!-- Header -->
+  <text x="590" y="34" text-anchor="middle" class="title">Diagram związków encji (ERD) — HelpDesk IT</text>
+  <text x="590" y="54" text-anchor="middle" class="subtitle">EF Core 10 + SQL Server + ASP.NET Core Identity (zgodny z sekcją 4 specyfikacji v0.3)</text>
+
+  <!-- TABLE 1: AspNetRoles (top-left) -->
+  <g transform="translate(35, 85)">
+    <rect width="265" height="106" class="tbl"/>
+    <path d="M 6 0 H 259 Q 265 0 265 6 V 36 H 0 V 6 Q 0 0 6 0 Z" class="tbl-hdr-id"/>
+    <text x="12" y="22" class="tbl-hdr-txt">AspNetRoles</text>
+    <text x="253" y="22" text-anchor="end" class="tbl-sub">Identity</text>
+    <text x="12" y="56" class="col-pk">PK</text><text x="38" y="56" class="col-name">Id</text><text x="253" y="56" text-anchor="end" class="col-type">nvarchar(450)</text>
+    <line x1="8" y1="66" x2="257" y2="66" class="sep"/>
+    <text x="12" y="84" class="col-uq">UQ</text><text x="38" y="84" class="col-name">Name</text><text x="253" y="84" text-anchor="end" class="col-type">nvarchar(256)</text>
+    <text x="38" y="99" class="col-type">(Zgłaszający, Helpdesk, Admin)</text>
+  </g>
+
+  <!-- TABLE 2: AspNetUserRoles (middle-left top) -->
+  <g transform="translate(35, 232)">
+    <rect width="265" height="92" class="tbl"/>
+    <path d="M 6 0 H 259 Q 265 0 265 6 V 36 H 0 V 6 Q 0 0 6 0 Z" class="tbl-hdr-id"/>
+    <text x="12" y="22" class="tbl-hdr-txt">AspNetUserRoles</text>
+    <text x="253" y="22" text-anchor="end" class="tbl-sub">M:N</text>
+    <text x="12" y="56" class="col-pk">PK,FK</text><text x="58" y="56" class="col-name">UserId</text><text x="253" y="56" text-anchor="end" class="col-type">nvarchar(450)</text>
+    <line x1="8" y1="66" x2="257" y2="66" class="sep"/>
+    <text x="12" y="84" class="col-pk">PK,FK</text><text x="58" y="84" class="col-name">RoleId</text><text x="253" y="84" text-anchor="end" class="col-type">nvarchar(450)</text>
+  </g>
+
+  <!-- TABLE 3: ApplicationUser (bottom-left) -->
+  <g transform="translate(35, 370)">
+    <rect width="310" height="224" class="tbl"/>
+    <path d="M 6 0 H 304 Q 310 0 310 6 V 40 H 0 V 6 Q 0 0 6 0 Z" class="tbl-hdr"/>
+    <text x="12" y="20" class="tbl-hdr-txt">ApplicationUser</text>
+    <text x="12" y="34" class="tbl-sub">tabela: AspNetUsers (dziedziczy IdentityUser)</text>
+
+    <text x="12" y="60" class="col-pk">PK</text><text x="42" y="60" class="col-name">Id</text><text x="298" y="60" text-anchor="end" class="col-type">nvarchar(450)</text>
+    <line x1="8" y1="70" x2="302" y2="70" class="sep"/>
+    <text x="12" y="88" class="col-uq">UQ</text><text x="42" y="88" class="col-name">Email / UserName</text><text x="298" y="88" text-anchor="end" class="col-type">nvarchar(256) NN</text>
+    <line x1="8" y1="98" x2="302" y2="98" class="sep"/>
+    <text x="42" y="116" class="col-name">DisplayName</text><text x="298" y="116" text-anchor="end" class="col-type">nvarchar(80) NN (2–80)</text>
+    <line x1="8" y1="126" x2="302" y2="126" class="sep"/>
+    <text x="42" y="144" class="col-name">IsActive</text><text x="298" y="144" text-anchor="end" class="col-type">bit NOT NULL (def: 1)</text>
+    <line x1="8" y1="154" x2="302" y2="154" class="sep"/>
+    <text x="42" y="172" class="col-name">PasswordHash</text><text x="298" y="172" text-anchor="end" class="col-type">nvarchar(max) (Identity)</text>
+    <line x1="8" y1="182" x2="302" y2="182" class="sep"/>
+    <text x="42" y="200" class="col-name">SecurityStamp, Lockout...</text><text x="298" y="200" text-anchor="end" class="col-type">pola Identity</text>
+  </g>
+
+  <!-- TABLE 4: Ticket (center) -->
+  <g transform="translate(465, 85)">
+    <rect width="340" height="360" class="tbl"/>
+    <path d="M 6 0 H 334 Q 340 0 340 6 V 40 H 0 V 6 Q 0 0 6 0 Z" class="tbl-hdr"/>
+    <text x="12" y="20" class="tbl-hdr-txt">Ticket</text>
+    <text x="12" y="34" class="tbl-sub">tabela: Tickets (zgłoszenie IT)</text>
+
+    <text x="12" y="60" class="col-pk">PK</text><text x="42" y="60" class="col-name">Id</text><text x="328" y="60" text-anchor="end" class="col-type">int IDENTITY</text>
+    <line x1="8" y1="69" x2="332" y2="69" class="sep"/>
+    <text x="42" y="86" class="col-name">Title</text><text x="328" y="86" text-anchor="end" class="col-type">nvarchar(150) NN (5–150)</text>
+    <line x1="8" y1="95" x2="332" y2="95" class="sep"/>
+    <text x="42" y="112" class="col-name">Description</text><text x="328" y="112" text-anchor="end" class="col-type">nvarchar(max) NN (10–5000)</text>
+    <line x1="8" y1="121" x2="332" y2="121" class="sep"/>
+    <text x="12" y="138" class="col-fk">FK</text><text x="42" y="138" class="col-name">CategoryId</text><text x="328" y="138" text-anchor="end" class="col-type">int NOT NULL</text>
+    <line x1="8" y1="147" x2="332" y2="147" class="sep"/>
+    <text x="42" y="164" class="col-name">Priority</text><text x="328" y="164" text-anchor="end" class="col-type">int (Low/Medium/High)</text>
+    <line x1="8" y1="173" x2="332" y2="173" class="sep"/>
+    <text x="42" y="190" class="col-name">Status</text><text x="328" y="190" text-anchor="end" class="col-type">int (New/InProgress/Resolved)</text>
+    <line x1="8" y1="199" x2="332" y2="199" class="sep"/>
+    <text x="12" y="216" class="col-fk">FK</text><text x="42" y="216" class="col-name">CreatedById</text><text x="328" y="216" text-anchor="end" class="col-type">nvarchar(450) NOT NULL</text>
+    <line x1="8" y1="225" x2="332" y2="225" class="sep"/>
+    <text x="12" y="242" class="col-fk">FK</text><text x="42" y="242" class="col-name">AssignedToId</text><text x="328" y="242" text-anchor="end" class="col-type">nvarchar(450) NULL</text>
+    <line x1="8" y1="251" x2="332" y2="251" class="sep"/>
+    <text x="42" y="268" class="col-name">CreatedAt</text><text x="328" y="268" text-anchor="end" class="col-type">datetimeoffset NN (UTC)</text>
+    <line x1="8" y1="277" x2="332" y2="277" class="sep"/>
+    <text x="42" y="294" class="col-name">UpdatedAt</text><text x="328" y="294" text-anchor="end" class="col-type">datetimeoffset NN (UTC)</text>
+    <line x1="8" y1="303" x2="332" y2="303" class="sep"/>
+    <text x="42" y="320" class="col-name">ResolvedAt</text><text x="328" y="320" text-anchor="end" class="col-type">datetimeoffset NULL (UTC)</text>
+    <line x1="8" y1="329" x2="332" y2="329" class="sep"/>
+    <text x="42" y="346" class="col-name">Resolution / RowVersion</text><text x="328" y="346" text-anchor="end" class="col-type">nvarchar(max) / rowversion</text>
+  </g>
+
+  <!-- TABLE 5: Category (top-right) -->
+  <g transform="translate(895, 115)">
+    <rect width="250" height="132" class="tbl"/>
+    <path d="M 6 0 H 244 Q 250 0 250 6 V 40 H 0 V 6 Q 0 0 6 0 Z" class="tbl-hdr"/>
+    <text x="12" y="20" class="tbl-hdr-txt">Category</text>
+    <text x="12" y="34" class="tbl-sub">tabela: Categories (słownik)</text>
+
+    <text x="12" y="60" class="col-pk">PK</text><text x="42" y="60" class="col-name">Id</text><text x="238" y="60" text-anchor="end" class="col-type">int IDENTITY</text>
+    <line x1="8" y1="70" x2="242" y2="70" class="sep"/>
+    <text x="12" y="88" class="col-uq">UQ</text><text x="42" y="88" class="col-name">Name</text><text x="238" y="88" text-anchor="end" class="col-type">nvarchar(60) NN</text>
+    <line x1="8" y1="98" x2="242" y2="98" class="sep"/>
+    <text x="42" y="116" class="col-name">IsActive</text><text x="238" y="116" text-anchor="end" class="col-type">bit NOT NULL</text>
+  </g>
+
+  <!-- TABLE 6: Comment (bottom-right) -->
+  <g transform="translate(650, 495)">
+    <rect width="340" height="162" class="tbl"/>
+    <path d="M 6 0 H 334 Q 340 0 340 6 V 40 H 0 V 6 Q 0 0 6 0 Z" class="tbl-hdr"/>
+    <text x="12" y="20" class="tbl-hdr-txt">Comment</text>
+    <text x="12" y="34" class="tbl-sub">tabela: Comments (komunikacja w zgłoszeniu)</text>
+
+    <text x="12" y="60" class="col-pk">PK</text><text x="42" y="60" class="col-name">Id</text><text x="328" y="60" text-anchor="end" class="col-type">int IDENTITY</text>
+    <line x1="8" y1="70" x2="332" y2="70" class="sep"/>
+    <text x="12" y="88" class="col-fk">FK</text><text x="42" y="88" class="col-name">TicketId</text><text x="328" y="88" text-anchor="end" class="col-type">int NOT NULL</text>
+    <line x1="8" y1="98" x2="332" y2="98" class="sep"/>
+    <text x="12" y="116" class="col-fk">FK</text><text x="42" y="116" class="col-name">AuthorId</text><text x="328" y="116" text-anchor="end" class="col-type">nvarchar(450) NOT NULL</text>
+    <line x1="8" y1="126" x2="332" y2="126" class="sep"/>
+    <text x="42" y="144" class="col-name">Body / CreatedAt</text><text x="328" y="144" text-anchor="end" class="col-type">nvarchar(2000) / UTC</text>
+  </g>
+
+  <!-- Relationships -->
+  <!-- 1. AspNetRoles (1) -> (0..*) AspNetUserRoles -->
+  <line x1="165" y1="191" x2="165" y2="232" class="rel"/>
+  <text x="174" y="206" class="card">1</text>
+  <text x="174" y="226" class="card">0..*</text>
+
+  <!-- 2. ApplicationUser (1) -> (0..*) AspNetUserRoles -->
+  <line x1="165" y1="370" x2="165" y2="324" class="rel"/>
+  <text x="174" y="362" class="card">1</text>
+  <text x="174" y="340" class="card">0..*</text>
+
+  <!-- 3. Category (1) -> (0..*) Ticket -->
+  <path d="M 895 175 L 805 175" class="rel"/>
+  <text x="880" y="167" class="card">1</text>
+  <text x="812" y="167" class="card">0..*</text>
+  <text x="850" y="192" text-anchor="middle" class="rel-lbl">klasyfikuje</text>
+  <text x="850" y="206" text-anchor="middle" class="rel-sub">Restrict</text>
+
+  <!-- 4. ApplicationUser (1) -> (0..*) Ticket [CreatedById] -->
+  <path d="M 345 430 L 395 430 L 395 298 L 465 298" class="rel"/>
+  <text x="352" y="422" class="card">1</text>
+  <text x="438" y="290" class="card">0..*</text>
+  <text x="395" y="278" text-anchor="middle" class="rel-lbl">tworzy (CreatedBy)</text>
+  <text x="395" y="291" text-anchor="middle" class="rel-sub">Restrict</text>
+
+  <!-- 5. ApplicationUser (0..1) -> (0..*) Ticket [AssignedToId] -->
+  <path d="M 345 470 L 420 470 L 420 325 L 465 325" class="rel-opt"/>
+  <text x="352" y="462" class="card">0..1</text>
+  <text x="438" y="341" class="card">0..*</text>
+  <text x="420" y="365" text-anchor="middle" class="rel-lbl">obsługuje</text>
+  <text x="420" y="379" text-anchor="middle" class="rel-sub">(AssignedTo, Restrict)</text>
+
+  <!-- 6. Ticket (1) -> (0..*) Comment -->
+  <path d="M 740 445 L 740 495" class="rel"/>
+  <text x="748" y="462" class="card">1</text>
+  <text x="748" y="488" class="card">0..*</text>
+  <text x="815" y="476" class="rel-lbl">zawiera (Restrict)</text>
+
+  <!-- 7. ApplicationUser (1) -> (0..*) Comment -->
+  <path d="M 345 555 L 650 555" class="rel"/>
+  <text x="354" y="547" class="card">1</text>
+  <text x="618" y="547" class="card">0..*</text>
+  <text x="498" y="547" text-anchor="middle" class="rel-lbl">pisze komentarz (AuthorId, Restrict)</text>
+
+  <!-- Footer Note -->
+  <rect x="35" y="676" width="1110" height="68" class="note-box"/>
+  <text x="52" y="698" class="note-bold">Zasady spójności i współbieżności (sekcja 4.6 specyfikacji):</text>
+  <text x="52" y="716" class="note-txt">• Konta (ApplicationUser) i kategorie (Category) są dezaktywowane flagą IsActive zamiast usuwania — klucze obce stosują Restrict (brak kaskadowego usuwania historii).</text>
+  <text x="52" y="733" class="note-txt">• Ticket.RowVersion (SQL Server rowversion) chroni przejęcie i rozwiązanie przed równoczesnym nadpisaniem. Wszystkie znaczniki czasu w bazie są w UTC (prezentacja: Europe/Warsaw).</text>
+</svg>

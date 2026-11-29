@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] – HelpDesk IT</title>
+  <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści głównej</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" asp-controller="Home" asp-action="Index">HelpDesk IT</a>
+
+      <nav class="main-nav" aria-label="Nawigacja główna">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+          if (User.IsInRole(AppRoles.Agent) || User.IsInRole(AppRoles.Requester))
+          {
+            <a asp-controller="Dashboard" asp-action="Index">Pulpit</a>
+          }
+          if (User.IsInRole(AppRoles.Admin))
+          {
+            <a asp-controller="Admin" asp-action="Index">Administracja</a>
+          }
+          <a asp-controller="Home" asp-action="Info">Informacje</a>
+          <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+            <button type="submit" class="nav-btn">Wyloguj (@User.Identity.Name)</button>
+          </form>
+        }
+        else
+        {
+          <a asp-controller="Account" asp-action="Login">Logowanie</a>
+          <a asp-controller="Home" asp-action="Info">Informacje o aplikacji</a>
+        }
+      </nav>
+
+      <div class="a11y-toolbar" role="region" aria-label="Ustawienia dostępności">
+        <button type="button" id="a11y-contrast" class="a11y-btn" aria-pressed="false">Kontrast</button>
+        <button type="button" id="a11y-text" class="a11y-btn" aria-pressed="false">A+</button>
+        <button type="button" id="a11y-reset" class="a11y-btn">Domyślne</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    @RenderBody()
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>HelpDesk IT — demonstracja projektu zaliczeniowego SWPW</span>
+      <span>
+        <a asp-controller="Home" asp-action="Info" asp-fragment="dostepnosc">Deklaracja dostępności</a>
+        •
+        <a asp-controller="Home" asp-action="Info" asp-fragment="prywatnosc">Prywatność i cookies</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="~/js/accessibility.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

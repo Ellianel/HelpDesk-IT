@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makiety ekranów (E-02 – E-05 + Mobile) – HelpDesk IT</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-text: #ffffff;
+      --nav-bg: #1e3a8a;
+      --nav-text: #ffffff;
+      --danger-bg: #fef2f2;
+      --danger-border: #b91c1c;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #b45309;
+      --warn-text: #92400e;
+      --ok-bg: #f0fdf4;
+      --ok-border: #15803d;
+      --ok-text: #166534;
+      --info-bg: #eff6ff;
+      --info-border: #1d4ed8;
+      --info-text: #1e40af;
+      --focus: #d97706;
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-alt: #141414;
+      --text: #ffffff;
+      --muted: #e5e7eb;
+      --border: #facc15;
+      --primary: #facc15;
+      --primary-hover: #fde047;
+      --primary-text: #000000;
+      --nav-bg: #000000;
+      --nav-text: #facc15;
+      --danger-bg: #1f0000;
+      --danger-border: #ff6b6b;
+      --danger-text: #ff9999;
+      --warn-bg: #1f1900;
+      --warn-border: #facc15;
+      --warn-text: #fde047;
+      --ok-bg: #001f0a;
+      --ok-border: #4ade80;
+      --ok-text: #86efac;
+      --info-bg: #001129;
+      --info-border: #60a5fa;
+      --info-text: #93c5fd;
+      --focus: #38bdf8;
+    }
+
+    body.large-text {
+      --font-scale: 1.2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Showcase Control Bar (outside application frames) */
+    .showcase-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 20px;
+      border-bottom: 3px solid #38bdf8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .showcase-bar h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .showcase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: #334155; }
+    .ctrl-btn[aria-pressed="true"] {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+    .ctrl-btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Simulated keyboard focus preview */
+    body.show-focus .demo-focus {
+      outline: 4px solid var(--focus) !important;
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px rgba(217, 119, 6, 0.25);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 18px 60px;
+    }
+
+    .section-heading {
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: calc(20px * var(--font-scale));
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid var(--info-border);
+    }
+
+    /* Browser Wireframe Window */
+    .mockup-frame {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .browser-bar {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+    .url-pill {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 3px 10px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* App Navbar */
+    .app-skip {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 8px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 1px solid var(--warn-border);
+      text-decoration: underline;
+    }
+    .app-nav {
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+    .app-brand {
+      font-weight: 800;
+      font-size: calc(17px * var(--font-scale));
+      letter-spacing: 0.3px;
+    }
+    .app-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .app-menu a {
+      color: var(--nav-text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .app-menu a.active {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      background: rgba(255,255,255,0.14);
+    }
+    .a11y-mini {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+    }
+    .a11y-chip {
+      border: 1px solid var(--nav-text);
+      background: transparent;
+      color: var(--nav-text);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .app-main {
+      padding: 22px 24px;
+    }
+    .app-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: calc(12.5px * var(--font-scale));
+      color: var(--muted);
+    }
+    .app-footer a { color: var(--primary); font-weight: 600; }
+
+    /* UI Components */
+    .btn {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: calc(14px * var(--font-scale));
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-success {
+      background: var(--ok-border);
+      color: #ffffff;
+    }
+    body.high-contrast .btn-success { color: #000000; }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .page-header h3 {
+      margin: 0;
+      font-size: calc(21px * var(--font-scale));
+    }
+
+    /* Badges (icon + text, never color-only per DA-03) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: calc(12px * var(--font-scale));
+      font-weight: 700;
+      border: 1.5px solid;
+      white-space: nowrap;
+    }
+    .b-new { background: var(--info-bg); color: var(--info-text); border-color: var(--info-border); }
+    .b-prog { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .b-res { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+    .b-high { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
+    .b-med { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+    .b-low { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+
+    /* KPI Cards (E-02) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+    }
+    .kpi-num {
+      font-size: calc(34px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 8px 0 4px;
+    }
+    .kpi-link {
+      font-size: calc(13px * var(--font-scale));
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Filter Bar & Table (E-03) */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: calc(13px * var(--font-scale));
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: calc(14px * var(--font-scale));
+    }
+    .field input.is-invalid, .field select.is-invalid, .field textarea.is-invalid {
+      border: 2px solid var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .err-msg {
+      color: var(--danger-text);
+      font-size: calc(12.5px * var(--font-scale));
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 2px solid;
+      margin-bottom: 16px;
+      font-size: calc(13.5px * var(--font-scale));
+    }
+    .alert-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(13.5px * var(--font-scale));
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+    }
+    td a { color: var(--primary); font-weight: 700; }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: calc(13px * var(--font-scale));
+      color: var(--muted);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    /* Details Layout (E-05) */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .panel h4 { margin: 0 0 10px; font-size: calc(16px * var(--font-scale)); }
+    .meta-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: calc(13.5px * var(--font-scale));
+    }
+    .meta-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .comment-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .comment-meta {
+      font-size: calc(12px * var(--font-scale));
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Mobile Showcase (360 px) */
+    .mobile-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 360px;
+      border: 4px solid #334155;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .phone-status {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 6px 16px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .ticket-card {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+    }
+    .ticket-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .kpi-grid, .details-grid, .filter-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Panel sterowania makietami (do testów i zrzutów dokumentacji) -->
+  <div class="showcase-bar" role="region" aria-label="Sterowanie podglądem makiet">
+    <h1>HelpDesk IT — Makiety Etapu 1 (v0.3)</h1>
+    <div class="showcase-controls">
+      <button type="button" class="ctrl-btn" id="btnContrast" aria-pressed="false">Wysoki kontrast (DA-04)</button>
+      <button type="button" class="ctrl-btn" id="btnText" aria-pressed="false">Większy tekst (DA-05)</button>
+      <button type="button" class="ctrl-btn" id="btnFocus" aria-pressed="false">Podświetl fokus klawiatury (DA-01)</button>
+      <button type="button" class="ctrl-btn" id="btnEmpty" aria-pressed="false">E-03: Pokaż brak wyników</button>
+      <button type="button" class="ctrl-btn" id="btnErrors" aria-pressed="false">E-04: Pokaż błędy walidacji</button>
+      <button type="button" class="ctrl-btn" id="btnReset">Reset domyślny</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ================= E-02: PULPIT ================= -->
+    <div class="section-heading">
+      <h2>E-02: Pulpit (Desktop 1440 px)</h2>
+      <span class="section-tag">WF-13 • WF-14 • DA-01 • DA-03 • DA-10</span>
+    </div>
+    <div class="mockup-frame">
+      <div class="browser-bar">
+        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="url-pill">https://localhost:7142/Dashboard &nbsp;—&nbsp; tytuł: „Pulpit – HelpDesk IT”</div>
+      </div>
+      <a href="#e02-main" class="app-skip">Przejdź do treści głównej (widoczny przy fokusie Tab)</a>
+      <header class="app-nav">
+        <div class="app-brand">HelpDesk IT</div>
+        <nav class="app-menu" aria-label="Nawigacja główna E-02">
+          <a href="#" class="active">Pulpit</a>
+          <a href="#">Zgłoszenia</a>
+          <a href="#">Nowe zgłoszenie</a>
+          <a href="#">Moje konto (Jan Kowalski)</a>
+        </nav>
+        <div class="a11y-mini">
+          <span>Dostępność:</span>
+          <button type="button" class="a11y-chip" title="Przełącz kontrast">Kontrast</button>
+          <button type="button" class="a11y-chip" title="Powiększ tekst">A+</button>
+          <button type="button" class="a11y-chip" title="Domyślne">Reset</button>
+        </div>
+      </header>
+      <main id="e02-main" class="app-main">
+        <div class="page-header">
+          <div>
+            <h3>Pulpit — Pracownik helpdesku</h3>
+            <div style="color: var(--muted); font-size: 0.9em;">Podsumowanie wszystkich zgłoszeń w organizacji (strefa czasowa: Europe/Warsaw)</div>
+          </div>
+          <a href="#" class="btn btn-primary demo-focus">+ Nowe zgłoszenie</a>
+        </div>
+
+        <div class="kpi-grid">
+          <a href="#" class="kpi-card">
+            <span class="badge b-new">● Nowe</span>
+            <div class="kpi-num">4</div>
+            <div class="kpi-link">Przejdź do listy nowych zgłoszeń →</div>
+          </a>
+          <a href="#" class="kpi-card">
+            <span class="badge b-prog">◐ W realizacji</span>
+            <div class="kpi-num">7</div>
+            <div class="kpi-link">Przejdź do spraw w realizacji →</div>
+          </a>
+          <a href="#" class="kpi-card">
+            <span class="badge b-res">✓ Rozwiązane</span>
+            <div class="kpi-num">23</div>
+            <div class="kpi-link">Przejdź do spraw rozwiązanych →</div>
+          </a>
+        </div>
+
+        <div class="alert alert-info">
+          <strong>Wskazówka roli:</strong> Konto z rolą wyłącznie <em>Zgłaszający</em> widzi w licznikach wyłącznie własne sprawy (WF-13). Kliknięcie kafelka przenosi do ekranu <strong>E-03</strong> z ustawionym filtrem statusu.
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>HelpDesk IT — demonstracja projektu zaliczeniowego SWPW</span>
+        <span><a href="#">Deklaracja dostępności</a> • <a href="#">Informacje o aplikacji i prywatności (E-09)</a></span>
+      </footer>
+    </div>
+
+    <!-- ================= E-03: LISTA ZGŁOSZEŃ ================= -->
+    <div class="section-heading">
+      <h2>E-03: Lista zgłoszeń (Desktop + przełącznik „Brak wyników”)</h2>
+      <span class="section-tag">WF-05 • WF-06 • PU-03 • DA-07</span>
+    </div>
+    <div class="mockup-frame">
+      <div class="browser-bar">
+        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="url-pill">https://localhost:7142/Tickets?status=All&amp;page=1 &nbsp;—&nbsp; tytuł: „Lista zgłoszeń – HelpDesk IT”</div>
+      </div>
+      <header class="app-nav">
+        <div class="app-brand">HelpDesk IT</div>
+        <nav class="app-menu" aria-label="Nawigacja główna E-03">
+          <a href="#">Pulpit</a>
+          <a href="#" class="active">Zgłoszenia</a>
+          <a href="#">Nowe zgłoszenie</a>
+          <a href="#">Moje konto (Jan Kowalski)</a>
+        </nav>
+        <div class="a11y-mini">
+          <button type="button" class="a11y-chip">Kontrast</button>
+          <button type="button" class="a11y-chip">A+</button>
+        </div>
+      </header>
+      <main class="app-main">
+        <div class="page-header">
+          <h3>Lista zgłoszeń</h3>
+          <a href="#" class="btn btn-primary">+ Nowe zgłoszenie</a>
+        </div>
+
+        <form class="filter-bar" onsubmit="return false;">
+          <div class="field">
+            <label for="f-q">Szukaj (numer lub tytuł)</label>
+            <input id="f-q" type="search" class="demo-focus" placeholder="np. #104 lub drukarka..." value="">
+          </div>
+          <div class="field">
+            <label for="f-st">Status</label>
+            <select id="f-st">
+              <option>Wszystkie</option>
+              <option>Nowe</option>
+              <option>W realizacji</option>
+              <option>Rozwiązane</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-pr">Priorytet</label>
+            <select id="f-pr">
+              <option>Wszystkie</option>
+              <option>Wysoki</option>
+              <option>Średni</option>
+              <option>Niski</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-cat">Kategoria</label>
+            <select id="f-cat">
+              <option>Wszystkie</option>
+              <option>Sprzęt</option>
+              <option>Sieć i VPN</option>
+              <option>Oprogramowanie</option>
+              <option>Konta i dostępy</option>
+            </select>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary">Filtruj</button>
+          </div>
+        </form>
+
+        <!-- Tabela wyników -->
+        <div id="e03-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Nr</th>
+                <th scope="col">Tytuł zgłoszenia</th>
+                <th scope="col">Kategoria</th>
+                <th scope="col">Priorytet</th>
+                <th scope="col">Status</th>
+                <th scope="col">Utworzono (CET)</th>
+                <th scope="col">Opiekun</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#104</strong></td>
+                <td><a href="#">Brak połączenia z drukarką sieciową w księgowości</a></td>
+                <td>Sprzęt</td>
+                <td><span class="badge b-high">▲ Wysoki</span></td>
+                <td><span class="badge b-new">● Nowe</span></td>
+                <td>29.11.2026 14:12</td>
+                <td><em>Nieprzypisane</em></td>
+              </tr>
+              <tr>
+                <td><strong>#103</strong></td>
+                <td><a href="#">Błąd logowania do VPN z laptopa służbowego</a></td>
+                <td>Sieć i VPN</td>
+                <td><span class="badge b-med">■ Średni</span></td>
+                <td><span class="badge b-prog">◐ W realizacji</span></td>
+                <td>29.11.2026 11:05</td>
+                <td>Jan Kowalski</td>
+              </tr>
+              <tr>
+                <td><strong>#102</strong></td>
+                <td><a href="#">Prośba o instalację klienta bazy danych DBeaver</a></td>
+                <td>Oprogramowanie</td>
+                <td><span class="badge b-low">▼ Niski</span></td>
+                <td><span class="badge b-res">✓ Rozwiązane</span></td>
+                <td>28.11.2026 16:40</td>
+                <td>Anna Nowak</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="pagination">
+            <span>Wyświetlono 1–3 z 34 zgłoszeń (maks. 20 na stronę)</span>
+            <div>
+              <button type="button" class="btn btn-outline" disabled>← Poprzednia</button>
+              <button type="button" class="btn btn-outline">Strona 1 z 2</button>
+              <button type="button" class="btn btn-outline">Następna →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stan: Brak wyników -->
+        <div id="e03-empty-wrap" class="empty-state hidden" role="status">
+          <h4 style="margin-top:0;">Brak zgłoszeń spełniających wybrane kryteria</h4>
+          <p style="color: var(--muted);">Spróbuj zmienić wyszukiwaną frazę albo zresetować filtry statusu, priorytetu i kategorii.</p>
+          <button type="button" class="btn btn-primary">Wyczyść wszystkie filtry</button>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>HelpDesk IT — demonstracja projektu zaliczeniowego SWPW</span>
+        <span><a href="#">Deklaracja dostępności</a> • <a href="#">Informacje o aplikacji i prywatności</a></span>
+      </footer>
+    </div>
+
+    <!-- ================= E-04: NOWE ZGŁOSZENIE ================= -->
+    <div class="section-heading">
+      <h2>E-04: Nowe zgłoszenie (Desktop + przełącznik „Błędy walidacji”)</h2>
+      <span class="section-tag">WF-04 • PU-02 • DA-02 • WN-03</span>
+    </div>
+    <div class="mockup-frame">
+      <div class="browser-bar">
+        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="url-pill">https://localhost:7142/Tickets/Create &nbsp;—&nbsp; tytuł: „Nowe zgłoszenie – HelpDesk IT”</div>
+      </div>
+      <header class="app-nav">
+        <div class="app-brand">HelpDesk IT</div>
+        <nav class="app-menu" aria-label="Nawigacja główna E-04">
+          <a href="#">Pulpit</a>
+          <a href="#">Zgłoszenia</a>
+          <a href="#" class="active">Nowe zgłoszenie</a>
+          <a href="#">Moje konto (Marek Zieliński)</a>
+        </nav>
+        <div class="a11y-mini">
+          <button type="button" class="a11y-chip">Kontrast</button>
+          <button type="button" class="a11y-chip">A+</button>
+        </div>
+      </header>
+      <main class="app-main">
+        <div class="page-header">
+          <h3>Nowe zgłoszenie informatyczne</h3>
+          <a href="#" class="btn btn-outline">← Powrót do listy zgłoszeń</a>
+        </div>
+
+        <div class="alert alert-warn">
+          <strong>Bezpieczeństwo danych:</strong> Nie wpisuj w tytule ani opisie haseł, kodów PIN, tokenów ani innych danych poufnych.
+        </div>
+
+        <div id="e04-err-summary" class="alert alert-danger hidden" role="alert">
+          <strong>Formularz zawiera błędy — zgłoszenie nie zostało zapisane:</strong>
+          <ul style="margin: 6px 0 0 18px;">
+            <li>Pole „Tytuł zgłoszenia” musi mieć od 5 do 150 znaków.</li>
+            <li>Wybierz aktywną kategorię zgłoszenia.</li>
+            <li>Pole „Opis problemu” musi mieć co najmniej 10 znaków.</li>
+          </ul>
+        </div>
+
+        <form style="max-width: 760px;" onsubmit="return false;">
+          <div class="field" style="margin-bottom: 14px;">
+            <label for="t-title">Tytuł zgłoszenia (wymagane, 5–150 znaków)</label>
+            <input id="t-title" type="text" class="demo-focus" value="Brak połączenia z drukarką w sali 12">
+            <div class="err-msg hidden" id="err-title">Błąd: Tytuł jest za krótki (podaj co najmniej 5 znaków).</div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+            <div class="field">
+              <label for="t-cat">Kategoria (tylko aktywne)</label>
+              <select id="t-cat">
+                <option value="">-- Wybierz kategorię --</option>
+                <option selected>Sprzęt</option>
+                <option>Sieć i VPN</option>
+                <option>Oprogramowanie</option>
+                <option>Konta i dostępy</option>
+              </select>
+              <div class="err-msg hidden" id="err-cat">Błąd: Wybierz aktywną kategorię z listy.</div>
+            </div>
+            <div class="field">
+              <label for="t-prio">Priorytet (domyślnie: Średni)</label>
+              <select id="t-prio">
+                <option>Niski</option>
+                <option selected>Średni</option>
+                <option>Wysoki</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 16px;">
+            <label for="t-desc">Opis problemu (wymagane, 10–5000 znaków, zwykły tekst)</label>
+            <textarea id="t-desc" rows="4">Od rana drukarka HP LaserJet w pokoju 12 wyświetla komunikat „Offline” na wszystkich stanowiskach. Restart urządzenia nie pomógł.</textarea>
+            <div class="err-msg hidden" id="err-desc">Błąd: Opis problemu jest wymagany (10–5000 znaków).</div>
+          </div>
+
+          <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Wyślij zgłoszenie</button>
+            <a href="#" class="btn btn-outline">Anuluj</a>
+          </div>
+        </form>
+      </main>
+      <footer class="app-footer">
+        <span>Walidacja działa po stronie serwera także bez JavaScript + token anty-CSRF (WN-03)</span>
+        <span><a href="#">Deklaracja dostępności</a> • <a href="#">Informacje o aplikacji i prywatności</a></span>
+      </footer>
+    </div>
+
+    <!-- ================= E-05: SZCZEGÓŁY ZGŁOSZENIA ================= -->
+    <div class="section-heading">
+      <h2>E-05: Szczegóły zgłoszenia (Desktop — widok pracownika helpdesku)</h2>
+      <span class="section-tag">WF-07 • WF-08 • WF-09 • WF-10 • PU-04 – PU-06</span>
+    </div>
+    <div class="mockup-frame">
+      <div class="browser-bar">
+        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="url-pill">https://localhost:7142/Tickets/Details/103 &nbsp;—&nbsp; tytuł: „Zgłoszenie #103 – HelpDesk IT”</div>
+      </div>
+      <header class="app-nav">
+        <div class="app-brand">HelpDesk IT</div>
+        <nav class="app-menu" aria-label="Nawigacja główna E-05">
+          <a href="#">Pulpit</a>
+          <a href="#" class="active">Zgłoszenia</a>
+          <a href="#">Nowe zgłoszenie</a>
+          <a href="#">Moje konto (Jan Kowalski)</a>
+        </nav>
+        <div class="a11y-mini">
+          <button type="button" class="a11y-chip">Kontrast</button>
+          <button type="button" class="a11y-chip">A+</button>
+        </div>
+      </header>
+      <main class="app-main">
+        <div class="page-header">
+          <div>
+            <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px; flex-wrap:wrap;">
+              <span class="badge b-prog">◐ W realizacji</span>
+              <span class="badge b-med">■ Priorytet: Średni</span>
+              <span class="badge b-low">Kategoria: Sieć i VPN</span>
+            </div>
+            <h3>#103: Błąd logowania do VPN z laptopa służbowego</h3>
+          </div>
+          <a href="#" class="btn btn-outline">← Lista zgłoszeń</a>
+        </div>
+
+        <div class="details-grid">
+          <!-- Lewa kolumna: opis + komentarze -->
+          <div>
+            <div class="panel">
+              <h4>Opis zgłoszenia</h4>
+              <p style="margin:0;">Podczas próby połączenia z firmowym VPN z domu wyskakuje błąd certyfikatu po wczorajszej aktualizacji Windows. Konto działa poprawnie w poczcie M365.</p>
+            </div>
+
+            <div class="panel">
+              <h4>Historia komentarzy (2)</h4>
+              <div class="comment-item">
+                <div class="comment-meta">
+                  <strong>Jan Kowalski (Pracownik helpdesku)</strong>
+                  <span>29.11.2026 11:20 CET</span>
+                </div>
+                <div>Przejąłem sprawę. Proszę o podanie dokładnego kodu błędu z klienta VPN oraz sprawdzenie, czy data systemowa jest poprawna.</div>
+              </div>
+              <div class="comment-item">
+                <div class="comment-meta">
+                  <strong>Marek Zieliński (Zgłaszający)</strong>
+                  <span>29.11.2026 11:34 CET</span>
+                </div>
+                <div>Kod błędu to 0x800B0109. Zegar systemowy pokazuje dobrą godzinę.</div>
+              </div>
+
+              <form style="margin-top: 14px;" onsubmit="return false;">
+                <div class="field" style="margin-bottom: 10px;">
+                  <label for="c-body">Dodaj komentarz (1–2000 znaków, zwykły tekst)</label>
+                  <textarea id="c-body" rows="3" placeholder="Wpisz odpowiedź lub informację o postępie..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Wyślij komentarz</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Prawa kolumna: metadane + akcje stanu -->
+          <div>
+            <div class="panel">
+              <h4>Metadane sprawy</h4>
+              <ul class="meta-list">
+                <li><span>Zgłaszający</span><strong>Marek Zieliński</strong></li>
+                <li><span>Opiekun</span><strong>Jan Kowalski</strong></li>
+                <li><span>Utworzono</span><span>29.11.2026 11:05</span></li>
+                <li><span>Zaktualizowano</span><span>29.11.2026 11:34</span></li>
+                <li><span>Rozwiązano</span><span>—</span></li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h4>Akcje pracownika (PU-06)</h4>
+              <p style="font-size:0.88em; color:var(--muted); margin-top:0;">
+                Dla statusu <em>Nowe</em> wyświetlany jest przycisk <strong>„Podejmij zgłoszenie”</strong> (PU-04). Jako przypisany opiekun w stanie <em>W realizacji</em> możesz zakończyć sprawę:
+              </p>
+              <form onsubmit="return false;">
+                <div class="field" style="margin-bottom: 10px;">
+                  <label for="res-txt">Opis rozwiązania (10–5000 znaków)</label>
+                  <textarea id="res-txt" rows="3" class="demo-focus" placeholder="Opisz wykonane czynności rozwiązujące problem..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%;">✓ Oznacz jako rozwiązane</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>Ochrona współbieżności: RowVersion w żądaniach Claim / Resolve (WN-05)</span>
+        <span><a href="#">Deklaracja dostępności</a> • <a href="#">Informacje o aplikacji i prywatności</a></span>
+      </footer>
+    </div>
+
+    <!-- ================= WIDOK MOBILNY 360 px ================= -->
+    <div class="section-heading">
+      <h2>Reprezentatywne ekrany mobilne (szerokość 360 px — układ kart)</h2>
+      <span class="section-tag">WN-07 • DA-05 (bez poziomego przewijania)</span>
+    </div>
+
+    <div class="mobile-row">
+      <!-- Telefon 1: E-03 Lista w układzie kart -->
+      <div class="phone-frame">
+        <div class="phone-status">
+          <span>14:25</span>
+          <span>360 px • E-03 Lista (karty)</span>
+          <span>5G 100%</span>
+        </div>
+        <div class="app-nav" style="padding: 10px 14px;">
+          <div class="app-brand" style="font-size:15px;">HelpDesk IT</div>
+          <div class="a11y-mini">
+            <button type="button" class="a11y-chip">Kontrast</button>
+            <button type="button" class="a11y-chip">☰ Menu</button>
+          </div>
+        </div>
+        <div style="padding: 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:17px;">Zgłoszenia (34)</strong>
+            <a href="#" class="btn btn-primary" style="padding:6px 10px; font-size:13px;">+ Nowe</a>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="m-q" style="font-size:12px;">Szukaj i filtruj</label>
+            <input id="m-q" type="search" placeholder="Nr lub tytuł...">
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:12px;">
+            <select aria-label="Status" style="flex:1; padding:6px; border:1.5px solid var(--border); border-radius:6px; background:var(--surface); color:var(--text);">
+              <option>Status: Wszystkie</option>
+            </select>
+            <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:12px;">Filtry</button>
+          </div>
+
+          <div class="ticket-card">
+            <div class="ticket-card-top">
+              <strong>#104 • Sprzęt</strong>
+              <span class="badge b-new">● Nowe</span>
+            </div>
+            <div style="margin-bottom:6px;"><a href="#" style="color:var(--primary); font-weight:700;">Brak połączenia z drukarką sieciową w księgowości</a></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
+              <span class="badge b-high">▲ Wysoki</span>
+              <span>Nieprzypisane</span>
+            </div>
+          </div>
+
+          <div class="ticket-card">
+            <div class="ticket-card-top">
+              <strong>#103 • Sieć i VPN</strong>
+              <span class="badge b-prog">◐ W realizacji</span>
+            </div>
+            <div style="margin-bottom:6px;"><a href="#" style="color:var(--primary); font-weight:700;">Błąd logowania do VPN z laptopa służbowego</a></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
+              <span class="badge b-med">■ Średni</span>
+              <span>Jan Kowalski</span>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin-top:10px;">
+            <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:12px;" disabled>← Poprz.</button>
+            <span style="font-size:12px; align-self:center; color:var(--muted);">1 / 2</span>
+            <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:12px;">Nast. →</button>
+          </div>
+        </div>
+        <div class="app-footer" style="padding:10px 14px; font-size:11.5px;">
+          <a href="#">Deklaracja dostępności</a>
+          <a href="#">Prywatność (E-09)</a>
+        </div>
+      </div>
+
+      <!-- Telefon 2: E-05 Szczegóły na mobile -->
+      <div class="phone-frame">
+        <div class="phone-status">
+          <span>14:26</span>
+          <span>360 px • E-05 Szczegóły</span>
+          <span>5G 100%</span>
+        </div>
+        <div class="app-nav" style="padding: 10px 14px;">
+          <div class="app-brand" style="font-size:15px;">HelpDesk IT</div>
+          <div class="a11y-mini">
+            <button type="button" class="a11y-chip">Kontrast</button>
+            <button type="button" class="a11y-chip">☰ Menu</button>
+          </div>
+        </div>
+        <div style="padding: 14px;">
+          <a href="#" style="font-size:12.5px; color:var(--primary); font-weight:600;">← Powrót do listy</a>
+          <div style="display:flex; gap:6px; margin:8px 0 6px; flex-wrap:wrap;">
+            <span class="badge b-new">● Nowe</span>
+            <span class="badge b-high">▲ Wysoki</span>
+          </div>
+          <h4 style="margin:0 0 8px; font-size:16px;">#104: Brak połączenia z drukarką sieciową</h4>
+          <p style="font-size:13px; margin:0 0 10px;">Od rana drukarka w księgowości jest Offline dla wszystkich osób w pokoju.</p>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+            Autor: Anna Nowak • 29.11.2026 14:12 • Opiekun: brak
+          </div>
+          <button type="button" class="btn btn-primary demo-focus" style="width:100%; margin-bottom:12px;">Podejmij zgłoszenie (PU-04)</button>
+          <div class="comment-item" style="font-size:12.5px;">
+            <div class="comment-meta"><strong>Komentarze (0)</strong></div>
+            <div style="color:var(--muted);">Brak komentarzy. Możesz dodać pierwszą wiadomość poniżej.</div>
+          </div>
+          <div class="field">
+            <label for="m-c" style="font-size:12px;">Nowy komentarz</label>
+            <textarea id="m-c" rows="2" placeholder="Treść komentarza..."></textarea>
+          </div>
+          <button type="button" class="btn btn-outline" style="width:100%; margin-top:8px;">Wyślij komentarz</button>
+        </div>
+        <div class="app-footer" style="padding:10px 14px; font-size:11.5px;">
+          <a href="#">Deklaracja dostępności</a>
+          <a href="#">Prywatność (E-09)</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const body = document.body;
+    const btnContrast = document.getElementById('btnContrast');
+    const btnText = document.getElementById('btnText');
+    const btnFocus = document.getElementById('btnFocus');
+    const btnEmpty = document.getElementById('btnEmpty');
+    const btnErrors = document.getElementById('btnErrors');
+    const btnReset = document.getElementById('btnReset');
+
+    function togglePressed(btn, cls) {
+      const next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(next));
+      body.classList.toggle(cls, next);
+    }
+
+    btnContrast.addEventListener('click', () => togglePressed(btnContrast, 'high-contrast'));
+    btnText.addEventListener('click', () => togglePressed(btnText, 'large-text'));
+    btnFocus.addEventListener('click', () => togglePressed(btnFocus, 'show-focus'));
+
+    btnEmpty.addEventListener('click', () => {
+      const next = btnEmpty.getAttribute('aria-pressed') !== 'true';
+      btnEmpty.setAttribute('aria-pressed', String(next));
+      document.getElementById('e03-table-wrap').classList.toggle('hidden', next);
+      document.getElementById('e03-empty-wrap').classList.toggle('hidden', !next);
+    });
+
+    btnErrors.addEventListener('click', () => {
+      const next = btnErrors.getAttribute('aria-pressed') !== 'true';
+      btnErrors.setAttribute('aria-pressed', String(next));
+      document.getElementById('e04-err-summary').classList.toggle('hidden', !next);
+      ['err-title', 'err-cat', 'err-desc'].forEach(id =>
+        document.getElementById(id).classList.toggle('hidden', !next)
+      );
+      ['t-title', 't-cat', 't-desc'].forEach(id =>
+        document.getElementById(id).classList.toggle('is-invalid', next)
+      );
+    });
+
+    btnReset.addEventListener('click', () => {
+      body.classList.remove('high-contrast', 'large-text', 'show-focus');
+      [btnContrast, btnText, btnFocus, btnEmpty, btnErrors].forEach(b => b.setAttribute('aria-pressed', 'false'));
+      document.getElementById('e03-table-wrap').classList.remove('hidden');
+      document.getElementById('e03-empty-wrap').classList.add('hidden');
+      document.getElementById('e04-err-summary').classList.add('hidden');
+      ['err-title', 'err-cat', 'err-desc'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['t-title', 't-cat', 't-desc'].forEach(id => document.getElementById(id).classList.remove('is-invalid'));
+    });
+  </script>
+</body>
+</html>

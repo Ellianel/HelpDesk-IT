@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #475569; }
+      .sys-box { fill: #f8fafc; stroke: #1e3a8a; stroke-width: 2.5; rx: 12; }
+      .sys-title { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #1e3a8a; }
+      .actor-stroke { stroke: #0f172a; stroke-width: 2.2; fill: none; stroke-linecap: round; }
+      .actor-head { fill: #e2e8f0; stroke: #0f172a; stroke-width: 2.2; }
+      .actor-label { font: 700 14px "Segoe UI", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .actor-sub { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #475569; text-anchor: middle; }
+      .uc { fill: #ffffff; stroke: #2563eb; stroke-width: 1.8; }
+      .uc-admin { fill: #fffbeb; stroke: #b45309; stroke-width: 1.8; }
+      .uc-shared { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.8; }
+      .uc-text { font: 600 12.5px "Segoe UI", Arial, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .uc-id { font: 700 11px "Segoe UI", Arial, sans-serif; fill: #1d4ed8; text-anchor: middle; }
+      .uc-id-admin { font: 700 11px "Segoe UI", Arial, sans-serif; fill: #b45309; text-anchor: middle; }
+      .uc-id-shared { font: 700 11px "Segoe UI", Arial, sans-serif; fill: #15803d; text-anchor: middle; }
+      .line-req { stroke: #2563eb; stroke-width: 1.6; fill: none; }
+      .line-hd { stroke: #0f766e; stroke-width: 1.6; fill: none; }
+      .line-adm { stroke: #b45309; stroke-width: 1.6; fill: none; }
+      .line-shared { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 5,4; fill: none; }
+      .note-box { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.2; rx: 8; }
+      .note-text { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #334155; }
+      .note-bold { font: 700 12px "Segoe UI", Arial, sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1120" height="760"/>
+
+  <!-- Header -->
+  <text x="560" y="34" text-anchor="middle" class="title">Diagram przypadków użycia (UML) — HelpDesk IT</text>
+  <text x="560" y="54" text-anchor="middle" class="subtitle">Zgodny ze specyfikacją v0.3 (PU-01 – PU-08, WF-01 – WF-14)</text>
+
+  <!-- System Boundary -->
+  <rect x="255" y="75" width="610" height="585" class="sys-box"/>
+  <text x="560" y="102" text-anchor="middle" class="sys-title">System: HelpDesk IT (ASP.NET Core MVC)</text>
+
+  <!-- Actor 1: Zgłaszający (top-left) -->
+  <g transform="translate(115, 220)">
+    <circle cx="0" cy="-42" r="16" class="actor-head"/>
+    <line x1="0" y1="-26" x2="0" y2="16" class="actor-stroke"/>
+    <line x1="-22" y1="-10" x2="22" y2="-10" class="actor-stroke"/>
+    <line x1="0" y1="16" x2="-18" y2="44" class="actor-stroke"/>
+    <line x1="0" y1="16" x2="18" y2="44" class="actor-stroke"/>
+    <text x="0" y="66" class="actor-label">Zgłaszający</text>
+    <text x="0" y="82" class="actor-sub">(Pracownik organizacji)</text>
+  </g>
+
+  <!-- Actor 2: Pracownik helpdesku (bottom-left) -->
+  <g transform="translate(115, 485)">
+    <circle cx="0" cy="-42" r="16" class="actor-head"/>
+    <line x1="0" y1="-26" x2="0" y2="16" class="actor-stroke"/>
+    <line x1="-22" y1="-10" x2="22" y2="-10" class="actor-stroke"/>
+    <line x1="0" y1="16" x2="-18" y2="44" class="actor-stroke"/>
+    <line x1="0" y1="16" x2="18" y2="44" class="actor-stroke"/>
+    <text x="0" y="66" class="actor-label">Pracownik</text>
+    <text x="0" y="82" class="actor-label">helpdesku</text>
+    <text x="0" y="98" class="actor-sub">(Wsparcie L1/L2)</text>
+  </g>
+
+  <!-- Actor 3: Administrator (right) -->
+  <g transform="translate(1005, 360)">
+    <circle cx="0" cy="-42" r="16" class="actor-head"/>
+    <line x1="0" y1="-26" x2="0" y2="16" class="actor-stroke"/>
+    <line x1="-22" y1="-10" x2="22" y2="-10" class="actor-stroke"/>
+    <line x1="0" y1="16" x2="-18" y2="44" class="actor-stroke"/>
+    <line x1="0" y1="16" x2="18" y2="44" class="actor-stroke"/>
+    <text x="0" y="66" class="actor-label">Administrator</text>
+    <text x="0" y="82" class="actor-sub">(Konta, role, słowniki)</text>
+  </g>
+
+  <!-- Lines: Zgłaszający -->
+  <line x1="145" y1="205" x2="352" y2="150" class="line-shared"/>
+  <line x1="145" y1="215" x2="595" y2="150" class="line-shared"/>
+  <line x1="145" y1="228" x2="325" y2="235" class="line-req"/>
+  <line x1="145" y1="238" x2="325" y2="305" class="line-req"/>
+  <line x1="145" y1="248" x2="325" y2="375" class="line-req"/>
+  <line x1="145" y1="258" x2="325" y2="445" class="line-req"/>
+
+  <!-- Lines: Pracownik helpdesku -->
+  <path d="M 145 450 L 215 160 L 352 155" class="line-shared"/>
+  <line x1="145" y1="465" x2="325" y2="312" class="line-hd"/>
+  <line x1="145" y1="475" x2="325" y2="380" class="line-hd"/>
+  <line x1="145" y1="485" x2="325" y2="448" class="line-hd"/>
+  <line x1="145" y1="495" x2="325" y2="520" class="line-hd"/>
+  <line x1="145" y1="505" x2="325" y2="592" class="line-hd"/>
+
+  <!-- Lines: Administrator -->
+  <path d="M 975 325 L 895 150 L 822 150" class="line-shared"/>
+  <path d="M 975 335 L 895 220 L 822 220" class="line-shared"/>
+  <line x1="975" y1="358" x2="825" y2="358" class="line-adm"/>
+  <line x1="975" y1="378" x2="825" y2="445" class="line-adm"/>
+
+  <!-- Use Cases: Shared (top row) -->
+  <g transform="translate(445, 150)">
+    <ellipse cx="0" cy="0" rx="108" ry="28" class="uc-shared"/>
+    <text x="0" y="-4" class="uc-id-shared">PU-01 / WF-01</text>
+    <text x="0" y="12" class="uc-text">Logowanie i wylogowanie</text>
+  </g>
+
+  <g transform="translate(712, 150)">
+    <ellipse cx="0" cy="0" rx="112" ry="28" class="uc-shared"/>
+    <text x="0" y="-4" class="uc-id-shared">WF-03</text>
+    <text x="0" y="12" class="uc-text">Zmiana własnego hasła</text>
+  </g>
+
+  <g transform="translate(712, 220)">
+    <ellipse cx="0" cy="0" rx="112" ry="28" class="uc-shared"/>
+    <text x="0" y="-4" class="uc-id-shared">WF-14</text>
+    <text x="0" y="12" class="uc-text">Ustawienia dostępności</text>
+  </g>
+
+  <!-- Use Cases: Zgłoszenia (left column inside system) -->
+  <g transform="translate(445, 235)">
+    <ellipse cx="0" cy="0" rx="122" ry="28" class="uc"/>
+    <text x="0" y="-4" class="uc-id">PU-02 / WF-04</text>
+    <text x="0" y="12" class="uc-text">Utworzenie zgłoszenia</text>
+  </g>
+
+  <g transform="translate(445, 305)">
+    <ellipse cx="0" cy="0" rx="122" ry="28" class="uc"/>
+    <text x="0" y="-4" class="uc-id">PU-03 / WF-05–WF-07</text>
+    <text x="0" y="12" class="uc-text">Wyszukanie i odczyt spraw</text>
+  </g>
+
+  <g transform="translate(445, 375)">
+    <ellipse cx="0" cy="0" rx="122" ry="28" class="uc"/>
+    <text x="0" y="-4" class="uc-id">WF-13</text>
+    <text x="0" y="12" class="uc-text">Podgląd pulpitu i liczników</text>
+  </g>
+
+  <g transform="translate(445, 445)">
+    <ellipse cx="0" cy="0" rx="122" ry="28" class="uc"/>
+    <text x="0" y="-4" class="uc-id">PU-05 / WF-08</text>
+    <text x="0" y="12" class="uc-text">Dodanie komentarza</text>
+  </g>
+
+  <g transform="translate(445, 520)">
+    <ellipse cx="0" cy="0" rx="122" ry="28" class="uc"/>
+    <text x="0" y="-4" class="uc-id">PU-04 / WF-09</text>
+    <text x="0" y="12" class="uc-text">Przejęcie wolnego zgłoszenia</text>
+  </g>
+
+  <g transform="translate(445, 592)">
+    <ellipse cx="0" cy="0" rx="122" ry="28" class="uc"/>
+    <text x="0" y="-4" class="uc-id">PU-06 / WF-10</text>
+    <text x="0" y="12" class="uc-text">Rozwiązanie zgłoszenia</text>
+  </g>
+
+  <!-- Use Cases: Admin (right column inside system) -->
+  <g transform="translate(712, 358)">
+    <ellipse cx="0" cy="0" rx="115" ry="30" class="uc-admin"/>
+    <text x="0" y="-4" class="uc-id-admin">PU-07 / WF-02</text>
+    <text x="0" y="12" class="uc-text">Zarządzanie kontami i rolami</text>
+  </g>
+
+  <g transform="translate(712, 445)">
+    <ellipse cx="0" cy="0" rx="115" ry="30" class="uc-admin"/>
+    <text x="0" y="-4" class="uc-id-admin">PU-08 / WF-12</text>
+    <text x="0" y="12" class="uc-text">Zarządzanie kategoriami</text>
+  </g>
+
+  <!-- Legend / Rules Note -->
+  <rect x="40" y="678" width="1040" height="64" class="note-box"/>
+  <text x="58" y="700" class="note-bold">Reguły dostępu i łączenia ról (sekcja 2.4 specyfikacji):</text>
+  <text x="58" y="718" class="note-text">• Zgłaszający widzi i komentuje wyłącznie własne sprawy (obce ID zwraca 404). Pracownik helpdesku widzi wszystkie sprawy, ale rozwiązuje tylko przypisane do siebie.</text>
+  <text x="58" y="734" class="note-text">• Linie przerywane oznaczają operacje wspólne dla wszystkich zalogowanych ról. Role można łączyć (sama rola Administrator nie daje odczytu treści zgłoszeń).</text>
+</svg>

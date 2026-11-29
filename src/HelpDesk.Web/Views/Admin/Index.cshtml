@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Panel administracyjny";
+}
+
+<section aria-labelledby="admin-heading">
+  <h1 id="admin-heading">Panel administracyjny</h1>
+  <p class="muted">Sama rola Administrator służy do zarządzania kontami, rolami i słownikiem kategorii — bez wglądu w treść zgłoszeń.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="badge badge-new">Konta</span>
+      <div class="kpi-value">@ViewData["UsersCount"]</div>
+      <div class="muted">Wszystkie konta w systemie</div>
+    </div>
+    <div class="kpi-card">
+      <span class="badge badge-resolved">Kategorie</span>
+      <div class="kpi-value">@ViewData["ActiveCategoriesCount"]</div>
+      <div class="muted">Aktywne kategorie zgłoszeń</div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    Zarządzanie kategoriami (PU-08) pojawi się w Etapie 3, a zarządzanie kontami i rolami (PU-07) w Etapie 5.
+  </div>
+</section>

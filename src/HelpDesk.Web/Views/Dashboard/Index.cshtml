@@ -1,0 +1,41 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Pulpit";
+}
+
+<section aria-labelledby="dash-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="dash-heading">Pulpit — @Model.DisplayName</h1>
+      <p class="muted">
+        Role: <strong>@string.Join(", ", Model.Roles)</strong> •
+        Zakres: @(Model.IsAllOrganizationScope ? "wszystkie zgłoszenia organizacji" : "wyłącznie Twoje zgłoszenia")
+      </p>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="badge badge-new">● Nowe</span>
+      <div class="kpi-value">@Model.NewCount</div>
+      <div class="muted">Oczekujące na przejęcie</div>
+    </div>
+
+    <div class="kpi-card">
+      <span class="badge badge-progress">◐ W realizacji</span>
+      <div class="kpi-value">@Model.InProgressCount</div>
+      <div class="muted">Przypisane do pracownika</div>
+    </div>
+
+    <div class="kpi-card">
+      <span class="badge badge-resolved">✓ Rozwiązane</span>
+      <div class="kpi-value">@Model.ResolvedCount</div>
+      <div class="muted">Zakończone sprawy</div>
+    </div>
+  </div>
+
+  <div class="alert alert-info">
+    <strong>Etap 2 ukończony:</strong> Uwierzytelnianie, role, baza danych i liczniki działają.
+    Lista, formularz zgłoszenia, przejmowanie, komentarze i rozwiązywanie zostaną dodane w Etapach 3–5.
+  </div>
+</section>

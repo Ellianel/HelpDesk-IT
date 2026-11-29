@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, "feat/**", "fix/**", "docs/**" ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz kod repozytorium
+        uses: actions/checkout@v4
+
+      - name: Skonfiguruj .NET SDK z global.json
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Przywróć pakiety w trybie zablokowanym (WN-13)
+        run: dotnet restore HelpDesk.sln --locked-mode
+
+      - name: Zbuduj rozwiązanie
+        run: dotnet build HelpDesk.sln --no-restore --configuration Release
+
+      - name: Uruchom testy automatyczne
+        run: dotnet test HelpDesk.sln --no-build --configuration Release --verbosity normal
+
+      - name: Zbuduj obraz kontenera Docker (WN-11)
+        run: >
+          docker build
+          --build-arg APP_VERSION=0.2.0
+          --build-arg APP_COMMIT=${{ github.sha }}
+          -t helpdesk-it:ci .
