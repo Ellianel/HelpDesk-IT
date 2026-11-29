@@ -1,0 +1,61 @@
+@model IReadOnlyList<UserListItemViewModel>
+@{
+    ViewData["Title"] = "Konta i role";
+}
+
+<section aria-labelledby="users-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="users-heading">Zarządzanie kontami i rolami (@Model.Count)</h1>
+      <p class="muted">Dezaktywowane konto traci dostęp natychmiast (także w aktywnej sesji). Konta nie są usuwane, aby zachować historię zgłoszeń.</p>
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-primary" asp-controller="Users" asp-action="Create">+ Nowe konto</a>
+      <a class="btn btn-outline" asp-controller="Admin" asp-action="Index">← Panel administracyjny</a>
+    </div>
+  </div>
+
+  <div class="panel table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nazwa wyświetlana</th>
+          <th scope="col">Adres e-mail</th>
+          <th scope="col">Role</th>
+          <th scope="col">Status</th>
+          <th scope="col">Otwarte sprawy</th>
+          <th scope="col">Akcje</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var user in Model)
+        {
+          <tr>
+            <td><strong>@user.DisplayName</strong></td>
+            <td>@user.Email</td>
+            <td>
+              @foreach (var role in user.Roles)
+              {
+                <span class="badge badge-low">@role</span>
+              }
+            </td>
+            <td>
+              @if (user.IsActive)
+              {
+                <span class="badge badge-resolved">✓ Aktywne</span>
+              }
+              else
+              {
+                <span class="badge badge-high">✕ Nieaktywne</span>
+              }
+            </td>
+            <td>@user.OpenAssignedTicketsCount</td>
+            <td>
+              <a class="btn btn-outline btn-sm" asp-controller="Users" asp-action="Edit" asp-route-id="@user.Id">Edytuj role i status</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
