@@ -12,3 +12,4 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersj
 - Model danych EF Core 10 (`ApplicationUser`, `Category`, `Ticket`, `Comment`), konfigurację ASP.NET Core Identity, idempotentny seed danych, endpoint `/health` oraz obsługę logowania i wylogowania (`WF-01`).
 - Pierwsze testy automatyczne w `tests/HelpDesk.Tests`.
 - Etap 3: zarządzanie kategoriami (`CategoriesController`, `PU-08`), tworzenie i odczyt zgłoszeń (`TicketsController`, `PU-02`/`PU-03`), izolacja danych zgłaszającego (`404` dla cudzych spraw), wyszukiwanie/filtry/stronicowanie, strefa czasowa `Europe/Warsaw`, widok kart mobilnych oraz testy `TicketsAndCategoriesTests`.
+- Etap 4: wydzielony serwis `TicketWorkflowService`, przejęcie zgłoszenia z kontrolą współbieżności `RowVersion` (`PU-04`), dodawanie komentarzy w otwartych sprawach (`PU-05`), rozwiązywanie przez przypisanego opiekuna (`PU-06`), logowanie zdarzeń `WN-12` oraz testy `TicketWorkflowTests` (`T-07`–`T-09`).

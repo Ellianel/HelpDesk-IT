@@ -19,6 +19,13 @@
     <a class="btn btn-outline" asp-controller="Tickets" asp-action="Index">← Lista zgłoszeń</a>
   </div>
 
+  @if (!ViewData.ModelState.IsValid)
+  {
+    <div class="alert alert-danger" role="alert">
+      <div asp-validation-summary="All"></div>
+    </div>
+  }
+
   <div class="details-grid">
     <div>
       <article class="panel" style="margin-bottom: 18px;">
@@ -56,19 +63,27 @@
             </article>
           }
         }
-        @if (Model.Status == TicketStatus.Resolved)
+
+        @if (Model.CanComment)
+        {
+          <form asp-controller="Tickets" asp-action="AddComment" asp-route-id="@Model.Id" method="post" style="margin-top: 16px;" novalidate>
+            <div class="form-group">
+              <label for="commentBody">Dodaj komentarz (1–2000 znaków, zwykły tekst)</label>
+              <textarea id="commentBody" name="commentBody" rows="3" maxlength="2000" placeholder="Wpisz odpowiedź lub informację o postępie...">@Model.CommentDraft</textarea>
+              <span class="field-error">@Html.ValidationMessage("commentBody")</span>
+            </div>
+            <button type="submit" class="btn btn-primary">Wyślij komentarz</button>
+          </form>
+        }
+        else if (Model.Status == TicketStatus.Resolved)
         {
           <p class="muted" style="margin-bottom: 0;">Zgłoszenie jest rozwiązane — dodawanie komentarzy zostało zamknięte.</p>
-        }
-        else
-        {
-          <p class="muted" style="margin-bottom: 0;">Dodawanie komentarzy, przejmowanie i rozwiązywanie zgłoszeń zostanie uruchomione w Etapie 4.</p>
         }
       </section>
     </div>
 
     <aside>
-      <div class="panel">
+      <div class="panel" style="margin-bottom: 18px;">
         <h2>Metadane zgłoszenia</h2>
         <ul class="meta-list">
           <li><span>Numer</span><strong>#@Model.Id</strong></li>
@@ -79,6 +94,43 @@
           <li><span>Rozwiązano</span><span>@TimeZoneHelper.FormatWarsaw(Model.ResolvedAt)</span></li>
         </ul>
       </div>
+
+      @if (Model.CanClaim)
+      {
+        <div class="panel">
+          <h2>Obsługa zgłoszenia</h2>
+          <p class="muted">Zgłoszenie jest wolne. Przejęcie przypisze je do Ciebie i zmieni status na „W realizacji”.</p>
+          <form asp-controller="Tickets" asp-action="Claim" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" name="rowVersion" value="@Model.RowVersionBase64" />
+            <button type="submit" class="btn btn-primary btn-block">Podejmij zgłoszenie</button>
+          </form>
+        </div>
+      }
+      else if (Model.CanResolve)
+      {
+        <div class="panel">
+          <h2>Rozwiązanie zgłoszenia</h2>
+          <p class="muted">Opisz wykonane czynności, aby zamknąć sprawę i udokumentować rozwiązanie.</p>
+          <form asp-controller="Tickets" asp-action="Resolve" asp-route-id="@Model.Id" method="post" novalidate>
+            <input type="hidden" name="rowVersion" value="@Model.RowVersionBase64" />
+            <div class="form-group">
+              <label for="resolution">Opis rozwiązania (10–5000 znaków)</label>
+              <textarea id="resolution" name="resolution" rows="4" maxlength="5000" placeholder="Opisz sposób rozwiązania problemu...">@Model.ResolutionDraft</textarea>
+              <span class="field-error">@Html.ValidationMessage("resolution")</span>
+            </div>
+            <button type="submit" class="btn btn-success btn-block">✓ Oznacz jako rozwiązane</button>
+          </form>
+        </div>
+      }
+      else if (Model.Status == TicketStatus.InProgress && User.IsInRole(AppRoles.Agent))
+      {
+        <div class="panel">
+          <h2>Obsługa zgłoszenia</h2>
+          <p class="muted" style="margin-bottom: 0;">
+            Sprawę prowadzi <strong>@Model.AssignedToName</strong>. Rozwiązać ją może wyłącznie przypisany opiekun.
+          </p>
+        </div>
+      }
     </aside>
   </div>
 </section>

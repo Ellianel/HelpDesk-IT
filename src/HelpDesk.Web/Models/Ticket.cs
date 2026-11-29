@@ -48,7 +48,7 @@ public class Ticket
     public string? Resolution { get; set; }
 
     [Timestamp]
-    public byte[] RowVersion { get; set; } = [];
+    public byte[] RowVersion { get; set; } = Guid.NewGuid().ToByteArray();
 
     public ICollection<Comment> Comments { get; set; } = new List<Comment>();
 }

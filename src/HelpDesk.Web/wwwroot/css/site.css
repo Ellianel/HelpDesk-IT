@@ -303,6 +303,15 @@ textarea:focus-visible,
 
 .btn-primary:hover { background: var(--primary-hover); }
 
+.btn-success {
+  background: var(--ok-border);
+  color: #ffffff;
+}
+
+html.high-contrast .btn-success {
+  color: #000000;
+}
+
 .btn-outline {
   background: var(--surface);
   color: var(--text);
