@@ -1,0 +1,30 @@
+@model CategoryFormViewModel
+@{
+    ViewData["Title"] = "Edycja kategorii";
+}
+
+<section class="panel" style="max-width: 560px;" aria-labelledby="edit-cat-heading">
+  <h1 id="edit-cat-heading">Zmień nazwę kategorii</h1>
+
+  @if (!ViewData.ModelState.IsValid)
+  {
+    <div class="alert alert-danger" role="alert">
+      <div asp-validation-summary="All"></div>
+    </div>
+  }
+
+  <form asp-controller="Categories" asp-action="Edit" asp-route-id="@Model.Id" method="post" novalidate>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+      <label asp-for="Name"></label>
+      <input asp-for="Name" />
+      <span asp-validation-for="Name" class="field-error"></span>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Zapisz zmianę</button>
+      <a class="btn btn-outline" asp-controller="Categories" asp-action="Index">Anuluj</a>
+    </div>
+  </form>
+</section>

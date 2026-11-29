@@ -10,16 +10,12 @@
     <div class="kpi-card">
       <span class="badge badge-new">Konta</span>
       <div class="kpi-value">@ViewData["UsersCount"]</div>
-      <div class="muted">Wszystkie konta w systemie</div>
+      <div class="muted">Wszystkie konta w systemie (zarządzanie w Etapie 5)</div>
     </div>
-    <div class="kpi-card">
+    <a class="kpi-card kpi-card-link" asp-controller="Categories" asp-action="Index">
       <span class="badge badge-resolved">Kategorie</span>
       <div class="kpi-value">@ViewData["ActiveCategoriesCount"]</div>
-      <div class="muted">Aktywne kategorie zgłoszeń</div>
-    </div>
-  </div>
-
-  <div class="alert alert-info">
-    Zarządzanie kategoriami (PU-08) pojawi się w Etapie 3, a zarządzanie kontami i rolami (PU-07) w Etapie 5.
+      <div class="kpi-action">Zarządzaj słownikiem kategorii →</div>
+    </a>
   </div>
 </section>

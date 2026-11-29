@@ -11,3 +11,4 @@ Format oparty na [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersj
 - Workflow CI w GitHub Actions (`.github/workflows/ci.yml`) z przywracaniem pakietów w trybie `--locked-mode`, testami i budową obrazu kontenera.
 - Model danych EF Core 10 (`ApplicationUser`, `Category`, `Ticket`, `Comment`), konfigurację ASP.NET Core Identity, idempotentny seed danych, endpoint `/health` oraz obsługę logowania i wylogowania (`WF-01`).
 - Pierwsze testy automatyczne w `tests/HelpDesk.Tests`.
+- Etap 3: zarządzanie kategoriami (`CategoriesController`, `PU-08`), tworzenie i odczyt zgłoszeń (`TicketsController`, `PU-02`/`PU-03`), izolacja danych zgłaszającego (`404` dla cudzych spraw), wyszukiwanie/filtry/stronicowanie, strefa czasowa `Europe/Warsaw`, widok kart mobilnych oraz testy `TicketsAndCategoriesTests`.

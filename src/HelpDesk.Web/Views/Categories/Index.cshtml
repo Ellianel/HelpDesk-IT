@@ -1,0 +1,82 @@
+@model CategoriesIndexViewModel
+@{
+    ViewData["Title"] = "Kategorie zgłoszeń";
+}
+
+<section aria-labelledby="cat-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="cat-heading">Zarządzanie kategoriami</h1>
+      <p class="muted">Dezaktywowana kategoria znika z formularza nowych zgłoszeń, ale pozostaje zachowana w istniejących sprawach.</p>
+    </div>
+    <a class="btn btn-outline" asp-controller="Admin" asp-action="Index">← Panel administracyjny</a>
+  </div>
+
+  <div class="panel" style="margin-bottom: 20px;">
+    <h2>Dodaj nową kategorię</h2>
+    @if (!ViewData.ModelState.IsValid)
+    {
+      <div class="alert alert-danger" role="alert">
+        <div asp-validation-summary="All"></div>
+      </div>
+    }
+    <form asp-controller="Categories" asp-action="Create" method="post" class="inline-create-form" novalidate>
+      <div class="form-group" style="flex: 1; margin-bottom: 0;">
+        <label asp-for="NewCategory.Name"></label>
+        <input asp-for="NewCategory.Name" placeholder="np. Poczta i M365" />
+        <span asp-validation-for="NewCategory.Name" class="field-error"></span>
+      </div>
+      <button type="submit" class="btn btn-primary">Dodaj kategorię</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h2>Lista kategorii (@Model.Categories.Count)</h2>
+    @if (Model.Categories.Count == 0)
+    {
+      <p class="muted">Brak zdefiniowanych kategorii.</p>
+    }
+    else
+    {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nazwa</th>
+              <th scope="col">Status</th>
+              <th scope="col">Liczba zgłoszeń</th>
+              <th scope="col">Akcje</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var item in Model.Categories)
+            {
+              <tr>
+                <td><strong>@item.Name</strong></td>
+                <td>
+                  @if (item.IsActive)
+                  {
+                    <span class="badge badge-resolved">✓ Aktywna</span>
+                  }
+                  else
+                  {
+                    <span class="badge badge-low">○ Nieaktywna</span>
+                  }
+                </td>
+                <td>@item.TicketsCount</td>
+                <td class="actions-cell">
+                  <a class="btn btn-outline btn-sm" asp-controller="Categories" asp-action="Edit" asp-route-id="@item.Id">Zmień nazwę</a>
+                  <form asp-controller="Categories" asp-action="ToggleActive" asp-route-id="@item.Id" method="post" class="inline-form">
+                    <button type="submit" class="btn btn-outline btn-sm">
+                      @(item.IsActive ? "Dezaktywuj" : "Aktywuj")
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

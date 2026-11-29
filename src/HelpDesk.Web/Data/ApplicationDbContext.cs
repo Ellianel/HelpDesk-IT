@@ -1,6 +1,7 @@
 using HelpDesk.Web.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace HelpDesk.Web.Data;
 
@@ -116,5 +117,15 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
             entity.HasIndex(c => new { c.TicketId, c.CreatedAt });
         });
+
+        // Silniki nie-SQL Server (np. SQLite w szybkich testach automatycznych) wymagają konwertera dla ORDER BY DateTimeOffset
+        if (!Database.IsSqlServer())
+        {
+            var dtoConverter = new DateTimeOffsetToBinaryConverter();
+            builder.Entity<Ticket>().Property(t => t.CreatedAt).HasConversion(dtoConverter);
+            builder.Entity<Ticket>().Property(t => t.UpdatedAt).HasConversion(dtoConverter);
+            builder.Entity<Ticket>().Property(t => t.ResolvedAt).HasConversion(dtoConverter);
+            builder.Entity<Comment>().Property(c => c.CreatedAt).HasConversion(dtoConverter);
+        }
     }
 }
