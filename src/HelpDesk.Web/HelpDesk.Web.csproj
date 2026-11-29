@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <UserSecretsId>helpdesk-it-web-7a91c4e2-38b5-4f2e-9a41-6b18e0d2a9f4</UserSecretsId>
-    <Version>0.2.0</Version>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
