@@ -18,7 +18,7 @@ RUN dotnet publish src/HelpDesk.Web/HelpDesk.Web.csproj \
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.15 AS runtime
 WORKDIR /app
 
-ARG APP_VERSION=0.2.0
+ARG APP_VERSION=1.0.0
 ARG APP_COMMIT=local
 
 ENV ASPNETCORE_HTTP_PORTS=8080 \
