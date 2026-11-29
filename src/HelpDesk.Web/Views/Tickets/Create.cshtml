@@ -1,0 +1,75 @@
+@model CreateTicketViewModel
+@{
+    ViewData["Title"] = "Nowe zgłoszenie";
+}
+
+<section class="panel" style="max-width: 780px;" aria-labelledby="create-ticket-heading">
+  <div class="page-header">
+    <h1 id="create-ticket-heading">Nowe zgłoszenie informatyczne</h1>
+    <a class="btn btn-outline" asp-controller="Tickets" asp-action="Index">← Powrót do listy zgłoszeń</a>
+  </div>
+
+  <div class="alert alert-warning">
+    <strong>Bezpieczeństwo danych:</strong> Nie wpisuj w tytule ani opisie haseł, kodów PIN, tokenów ani innych danych poufnych.
+  </div>
+
+  @if (!ViewData.ModelState.IsValid)
+  {
+    <div class="alert alert-danger" role="alert">
+      <strong>Formularz zawiera błędy — zgłoszenie nie zostało zapisane:</strong>
+      <div asp-validation-summary="All"></div>
+    </div>
+  }
+
+  @if (Model.ActiveCategories.Count == 0)
+  {
+    <div class="alert alert-danger" role="alert">
+      Brak aktywnych kategorii zgłoszeń. Skontaktuj się z administratorem systemu.
+    </div>
+  }
+  else
+  {
+    <form asp-controller="Tickets" asp-action="Create" method="post" novalidate>
+      <div class="form-group">
+        <label asp-for="Title">Tytuł zgłoszenia (wymagane, 5–150 znaków)</label>
+        <input asp-for="Title" maxlength="150" />
+        <span asp-validation-for="Title" class="field-error"></span>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label asp-for="CategoryId">Kategoria (tylko aktywne)</label>
+          <select asp-for="CategoryId">
+            <option value="">-- Wybierz kategorię --</option>
+            @foreach (var cat in Model.ActiveCategories)
+            {
+              <option value="@cat.Value" selected="@cat.Selected">@cat.Text</option>
+            }
+          </select>
+          <span asp-validation-for="CategoryId" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+          <label asp-for="Priority">Priorytet</label>
+          <select asp-for="Priority">
+            <option value="@((int)TicketPriority.Low)">Niski</option>
+            <option value="@((int)TicketPriority.Medium)">Średni</option>
+            <option value="@((int)TicketPriority.High)">Wysoki</option>
+          </select>
+          <span asp-validation-for="Priority" class="field-error"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label asp-for="Description">Opis problemu (wymagane, 10–5000 znaków, zwykły tekst)</label>
+        <textarea asp-for="Description" rows="6" maxlength="5000"></textarea>
+        <span asp-validation-for="Description" class="field-error"></span>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Wyślij zgłoszenie</button>
+        <a class="btn btn-outline" asp-controller="Tickets" asp-action="Index">Anuluj</a>
+      </div>
+    </form>
+  }
+</section>

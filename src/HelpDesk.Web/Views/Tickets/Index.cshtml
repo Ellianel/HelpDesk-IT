@@ -1,0 +1,178 @@
+@using HelpDesk.Web.Services
+@model TicketListViewModel
+@{
+    ViewData["Title"] = "Lista zgłoszeń";
+}
+
+<section aria-labelledby="tickets-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="tickets-heading">Lista zgłoszeń (@Model.TotalCount)</h1>
+      <p class="muted">
+        Zakres: @(Model.IsAllOrganizationScope ? "wszystkie zgłoszenia organizacji" : "wyłącznie Twoje zgłoszenia")
+        • Strefa czasowa: Europe/Warsaw
+      </p>
+    </div>
+    @if (Model.CanCreateTicket)
+    {
+      <a class="btn btn-primary" asp-controller="Tickets" asp-action="Create">+ Nowe zgłoszenie</a>
+    }
+  </div>
+
+  <form method="get" asp-controller="Tickets" asp-action="Index" class="filter-bar" aria-label="Wyszukiwanie i filtry zgłoszeń">
+    <div class="form-group" style="margin-bottom: 0;">
+      <label for="q">Szukaj (numer lub tytuł)</label>
+      <input id="q" name="q" type="search" value="@Model.SearchQuery" placeholder="np. #12 lub drukarka..." />
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">Wszystkie</option>
+        <option value="@((int)TicketStatus.New)" selected="@(Model.StatusFilter == TicketStatus.New)">Nowe</option>
+        <option value="@((int)TicketStatus.InProgress)" selected="@(Model.StatusFilter == TicketStatus.InProgress)">W realizacji</option>
+        <option value="@((int)TicketStatus.Resolved)" selected="@(Model.StatusFilter == TicketStatus.Resolved)">Rozwiązane</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+      <label for="priority">Priorytet</label>
+      <select id="priority" name="priority">
+        <option value="">Wszystkie</option>
+        <option value="@((int)TicketPriority.High)" selected="@(Model.PriorityFilter == TicketPriority.High)">Wysoki</option>
+        <option value="@((int)TicketPriority.Medium)" selected="@(Model.PriorityFilter == TicketPriority.Medium)">Średni</option>
+        <option value="@((int)TicketPriority.Low)" selected="@(Model.PriorityFilter == TicketPriority.Low)">Niski</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 0;">
+      <label for="categoryId">Kategoria</label>
+      <select id="categoryId" name="categoryId">
+        <option value="">Wszystkie</option>
+        @foreach (var opt in Model.CategoryOptions)
+        {
+          <option value="@opt.Value" selected="@opt.Selected">@opt.Text</option>
+        }
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Filtruj</button>
+      @if (Model.HasActiveFilters)
+      {
+        <a class="btn btn-outline" asp-controller="Tickets" asp-action="Index">Wyczyść</a>
+      }
+    </div>
+  </form>
+
+  @if (Model.Items.Count == 0)
+  {
+    <div class="empty-state" role="status">
+      <h2>Brak zgłoszeń do wyświetlenia</h2>
+      @if (Model.HasActiveFilters)
+      {
+        <p class="muted">Nie znaleziono zgłoszeń spełniających wybrane kryteria wyszukiwania lub filtrów.</p>
+        <a class="btn btn-primary" asp-controller="Tickets" asp-action="Index">Wyczyść wszystkie filtry</a>
+      }
+      else
+      {
+        <p class="muted">Nie ma jeszcze żadnych zgłoszeń w Twoim zakresie widoczności.</p>
+        @if (Model.CanCreateTicket)
+        {
+          <a class="btn btn-primary" asp-controller="Tickets" asp-action="Create">+ Utwórz pierwsze zgłoszenie</a>
+        }
+      }
+    </div>
+  }
+  else
+  {
+    <!-- Widok tabeli (Desktop) -->
+    <div class="panel table-wrap desktop-only">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Nr</th>
+            <th scope="col">Tytuł zgłoszenia</th>
+            <th scope="col">Kategoria</th>
+            <th scope="col">Priorytet</th>
+            <th scope="col">Status</th>
+            <th scope="col">Utworzono</th>
+            <th scope="col">Opiekun</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach (var item in Model.Items)
+          {
+            <tr>
+              <td><strong>#@item.Id</strong></td>
+              <td>
+                <a asp-controller="Tickets" asp-action="Details" asp-route-id="@item.Id">@item.Title</a>
+              </td>
+              <td>
+                @item.CategoryName
+                @if (!item.CategoryIsActive)
+                {
+                  <span class="muted">(nieaktywna)</span>
+                }
+              </td>
+              <td><span class="@TicketPresentationHelper.PriorityCssClass(item.Priority)">@TicketPresentationHelper.PriorityLabel(item.Priority)</span></td>
+              <td><span class="@TicketPresentationHelper.StatusCssClass(item.Status)">@TicketPresentationHelper.StatusLabel(item.Status)</span></td>
+              <td>@TimeZoneHelper.FormatWarsaw(item.CreatedAt)</td>
+              <td>@(item.AssignedToName ?? "Nieprzypisane")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Widok kart (Mobile ≤ 768 px — WN-07 / DA-05) -->
+    <div class="mobile-only">
+      @foreach (var item in Model.Items)
+      {
+        <article class="ticket-card">
+          <div class="ticket-card-top">
+            <strong>#@item.Id • @item.CategoryName</strong>
+            <span class="@TicketPresentationHelper.StatusCssClass(item.Status)">@TicketPresentationHelper.StatusLabel(item.Status)</span>
+          </div>
+          <h2 class="ticket-card-title">
+            <a asp-controller="Tickets" asp-action="Details" asp-route-id="@item.Id">@item.Title</a>
+          </h2>
+          <div class="ticket-card-meta">
+            <span class="@TicketPresentationHelper.PriorityCssClass(item.Priority)">@TicketPresentationHelper.PriorityLabel(item.Priority)</span>
+            <span class="muted">@TimeZoneHelper.FormatWarsaw(item.CreatedAt)</span>
+          </div>
+          <div class="muted" style="margin-top: 6px;">Opiekun: @(item.AssignedToName ?? "Nieprzypisane")</div>
+        </article>
+      }
+    </div>
+
+    <!-- Stronicowanie (WF-06) -->
+    <nav class="pagination" aria-label="Stronicowanie listy zgłoszeń">
+      <span class="muted">Strona @Model.Page z @Model.TotalPages (łącznie: @Model.TotalCount)</span>
+      <div class="pagination-actions">
+        @if (Model.Page > 1)
+        {
+          <a class="btn btn-outline btn-sm"
+             asp-controller="Tickets"
+             asp-action="Index"
+             asp-route-q="@Model.SearchQuery"
+             asp-route-status="@Model.StatusFilter"
+             asp-route-priority="@Model.PriorityFilter"
+             asp-route-categoryId="@Model.CategoryFilter"
+             asp-route-page="@(Model.Page - 1)">← Poprzednia</a>
+        }
+        @if (Model.Page < Model.TotalPages)
+        {
+          <a class="btn btn-outline btn-sm"
+             asp-controller="Tickets"
+             asp-action="Index"
+             asp-route-q="@Model.SearchQuery"
+             asp-route-status="@Model.StatusFilter"
+             asp-route-priority="@Model.PriorityFilter"
+             asp-route-categoryId="@Model.CategoryFilter"
+             asp-route-page="@(Model.Page + 1)">Następna →</a>
+        }
+      </div>
+    </nav>
+  }
+</section>

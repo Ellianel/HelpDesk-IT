@@ -19,10 +19,16 @@
           if (User.IsInRole(AppRoles.Agent) || User.IsInRole(AppRoles.Requester))
           {
             <a asp-controller="Dashboard" asp-action="Index">Pulpit</a>
+            <a asp-controller="Tickets" asp-action="Index">Zgłoszenia</a>
+          }
+          if (User.IsInRole(AppRoles.Requester))
+          {
+            <a asp-controller="Tickets" asp-action="Create">Nowe zgłoszenie</a>
           }
           if (User.IsInRole(AppRoles.Admin))
           {
             <a asp-controller="Admin" asp-action="Index">Administracja</a>
+            <a asp-controller="Categories" asp-action="Index">Kategorie</a>
           }
           <a asp-controller="Home" asp-action="Info">Informacje</a>
           <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
@@ -45,6 +51,14 @@
   </header>
 
   <main id="main-content" class="container main-content" tabindex="-1">
+    @if (TempData["SuccessMessage"] is string successMsg)
+    {
+      <div class="alert alert-success" role="status">@successMsg</div>
+    }
+    @if (TempData["ErrorMessage"] is string errorMsg)
+    {
+      <div class="alert alert-danger" role="alert">@errorMsg</div>
+    }
     @RenderBody()
   </main>
 

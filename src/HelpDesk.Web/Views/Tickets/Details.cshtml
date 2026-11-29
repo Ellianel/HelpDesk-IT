@@ -1,0 +1,84 @@
+@using HelpDesk.Web.Services
+@model TicketDetailsViewModel
+@{
+    ViewData["Title"] = $"Zgłoszenie #{Model.Id}";
+}
+
+<section aria-labelledby="ticket-title">
+  <div class="page-header">
+    <div>
+      <div class="badge-row">
+        <span class="@TicketPresentationHelper.StatusCssClass(Model.Status)">@TicketPresentationHelper.StatusLabel(Model.Status)</span>
+        <span class="@TicketPresentationHelper.PriorityCssClass(Model.Priority)">@TicketPresentationHelper.PriorityLabel(Model.Priority)</span>
+        <span class="badge badge-low">
+          Kategoria: @Model.CategoryName@(Model.CategoryIsActive ? "" : " (nieaktywna)")
+        </span>
+      </div>
+      <h1 id="ticket-title">#@Model.Id: @Model.Title</h1>
+    </div>
+    <a class="btn btn-outline" asp-controller="Tickets" asp-action="Index">← Lista zgłoszeń</a>
+  </div>
+
+  <div class="details-grid">
+    <div>
+      <article class="panel" style="margin-bottom: 18px;">
+        <h2>Opis zgłoszenia</h2>
+        <div class="plain-text">@Model.Description</div>
+      </article>
+
+      @if (!string.IsNullOrWhiteSpace(Model.Resolution))
+      {
+        <article class="panel resolution-panel" style="margin-bottom: 18px;">
+          <h2>Opis rozwiązania</h2>
+          <div class="plain-text">@Model.Resolution</div>
+          <p class="muted" style="margin-bottom: 0; margin-top: 10px;">
+            Rozwiązano: @TimeZoneHelper.FormatWarsaw(Model.ResolvedAt) (Europe/Warsaw)
+          </p>
+        </article>
+      }
+
+      <section class="panel" aria-labelledby="comments-heading">
+        <h2 id="comments-heading">Historia komentarzy (@Model.Comments.Count)</h2>
+        @if (Model.Comments.Count == 0)
+        {
+          <p class="muted">Brak komentarzy w tym zgłoszeniu.</p>
+        }
+        else
+        {
+          @foreach (var comment in Model.Comments)
+          {
+            <article class="comment-item">
+              <div class="comment-meta">
+                <strong>@comment.AuthorName</strong>
+                <span class="muted">@TimeZoneHelper.FormatWarsaw(comment.CreatedAt)</span>
+              </div>
+              <div class="plain-text">@comment.Body</div>
+            </article>
+          }
+        }
+        @if (Model.Status == TicketStatus.Resolved)
+        {
+          <p class="muted" style="margin-bottom: 0;">Zgłoszenie jest rozwiązane — dodawanie komentarzy zostało zamknięte.</p>
+        }
+        else
+        {
+          <p class="muted" style="margin-bottom: 0;">Dodawanie komentarzy, przejmowanie i rozwiązywanie zgłoszeń zostanie uruchomione w Etapie 4.</p>
+        }
+      </section>
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2>Metadane zgłoszenia</h2>
+        <ul class="meta-list">
+          <li><span>Numer</span><strong>#@Model.Id</strong></li>
+          <li><span>Zgłaszający</span><strong>@Model.CreatedByName</strong></li>
+          <li><span>Opiekun</span><strong>@(Model.AssignedToName ?? "Nieprzypisane")</strong></li>
+          <li><span>Utworzono</span><span>@TimeZoneHelper.FormatWarsaw(Model.CreatedAt)</span></li>
+          <li><span>Zaktualizowano</span><span>@TimeZoneHelper.FormatWarsaw(Model.UpdatedAt)</span></li>
+          <li><span>Rozwiązano</span><span>@TimeZoneHelper.FormatWarsaw(Model.ResolvedAt)</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
