@@ -103,6 +103,7 @@ builder.Services.Configure<WebEncoderOptions>(options =>
 });
 
 builder.Services.AddSingleton<AppMetadata>();
+builder.Services.AddScoped<TicketWorkflowService>();
 
 var app = builder.Build();
 

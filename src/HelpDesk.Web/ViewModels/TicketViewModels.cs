@@ -90,4 +90,6 @@ public class TicketDetailsViewModel
     public bool CanClaim { get; set; }
     public bool CanResolve { get; set; }
     public bool CanComment { get; set; }
+    public string? CommentDraft { get; set; }
+    public string? ResolutionDraft { get; set; }
 }

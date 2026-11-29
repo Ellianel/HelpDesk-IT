@@ -1,6 +1,7 @@
 using HelpDesk.Web.Data;
 using HelpDesk.Web.Models;
 using HelpDesk.Web.Security;
+using HelpDesk.Web.Services;
 using HelpDesk.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -14,7 +15,8 @@ namespace HelpDesk.Web.Controllers;
 [Authorize(Roles = $"{AppRoles.Requester},{AppRoles.Agent}")]
 public class TicketsController(
     ApplicationDbContext db,
-    UserManager<ApplicationUser> userManager) : Controller
+    UserManager<ApplicationUser> userManager,
+    TicketWorkflowService workflow) : Controller
 {
     private const int DefaultPageSize = 20;
 
@@ -225,8 +227,164 @@ public class TicketsController(
             return Challenge();
         }
 
-        var isAgent = User.IsInRole(AppRoles.Agent);
+        var vm = await BuildDetailsViewModelAsync(
+            id,
+            userId,
+            User.IsInRole(AppRoles.Agent),
+            commentDraft: null,
+            resolutionDraft: null,
+            cancellationToken);
 
+        if (vm is null)
+        {
+            return NotFound();
+        }
+
+        return View(vm);
+    }
+
+    [HttpPost]
+    [Authorize(Roles = AppRoles.Agent)]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Claim(int id, string? rowVersion, CancellationToken cancellationToken)
+    {
+        var userId = userManager.GetUserId(User);
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Challenge();
+        }
+
+        var expectedVersion = DecodeRowVersion(rowVersion);
+        var result = await workflow.ClaimTicketAsync(id, userId, expectedVersion, cancellationToken);
+
+        if (result.Outcome == WorkflowOutcome.NotFound)
+        {
+            return NotFound();
+        }
+
+        if (result.IsSuccess)
+        {
+            TempData["SuccessMessage"] = result.Message;
+        }
+        else
+        {
+            TempData["ErrorMessage"] = result.Message;
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddComment(int id, string? commentBody, CancellationToken cancellationToken)
+    {
+        var userId = userManager.GetUserId(User);
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Challenge();
+        }
+
+        var isAgent = User.IsInRole(AppRoles.Agent);
+        var result = await workflow.AddCommentAsync(id, userId, isAgent, commentBody, cancellationToken);
+
+        if (result.Outcome == WorkflowOutcome.NotFound)
+        {
+            return NotFound();
+        }
+
+        if (result.Outcome == WorkflowOutcome.ValidationError)
+        {
+            var vm = await BuildDetailsViewModelAsync(
+                id,
+                userId,
+                isAgent,
+                commentDraft: commentBody,
+                resolutionDraft: null,
+                cancellationToken);
+
+            if (vm is null)
+            {
+                return NotFound();
+            }
+
+            ModelState.AddModelError("commentBody", result.Message);
+            return View(nameof(Details), vm);
+        }
+
+        if (result.IsSuccess)
+        {
+            TempData["SuccessMessage"] = result.Message;
+        }
+        else
+        {
+            TempData["ErrorMessage"] = result.Message;
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    [HttpPost]
+    [Authorize(Roles = AppRoles.Agent)]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Resolve(
+        int id,
+        string? rowVersion,
+        string? resolution,
+        CancellationToken cancellationToken)
+    {
+        var userId = userManager.GetUserId(User);
+        if (string.IsNullOrEmpty(userId))
+        {
+            return Challenge();
+        }
+
+        var expectedVersion = DecodeRowVersion(rowVersion);
+        var result = await workflow.ResolveTicketAsync(id, userId, expectedVersion, resolution, cancellationToken);
+
+        if (result.Outcome == WorkflowOutcome.NotFound)
+        {
+            return NotFound();
+        }
+
+        if (result.Outcome == WorkflowOutcome.ValidationError)
+        {
+            var vm = await BuildDetailsViewModelAsync(
+                id,
+                userId,
+                isAgent: true,
+                commentDraft: null,
+                resolutionDraft: resolution,
+                cancellationToken);
+
+            if (vm is null)
+            {
+                return NotFound();
+            }
+
+            ModelState.AddModelError("resolution", result.Message);
+            return View(nameof(Details), vm);
+        }
+
+        if (result.IsSuccess)
+        {
+            TempData["SuccessMessage"] = result.Message;
+        }
+        else
+        {
+            TempData["ErrorMessage"] = result.Message;
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    private async Task<TicketDetailsViewModel?> BuildDetailsViewModelAsync(
+        int id,
+        string userId,
+        bool isAgent,
+        string? commentDraft,
+        string? resolutionDraft,
+        CancellationToken cancellationToken)
+    {
         var ticket = await db.Tickets
             .AsNoTracking()
             .Include(t => t.Category)
@@ -239,10 +397,10 @@ public class TicketsController(
         // PU-03 / WF-07 / WN-02: Cudze ID zwraca 404 bez ujawniania istnienia zgłoszenia
         if (ticket is null || (!isAgent && ticket.CreatedById != userId))
         {
-            return NotFound();
+            return null;
         }
 
-        var vm = new TicketDetailsViewModel
+        return new TicketDetailsViewModel
         {
             Id = ticket.Id,
             Title = ticket.Title,
@@ -267,10 +425,10 @@ public class TicketsController(
             }).ToList(),
             CanClaim = isAgent && ticket.Status == TicketStatus.New && ticket.AssignedToId is null,
             CanResolve = isAgent && ticket.Status == TicketStatus.InProgress && ticket.AssignedToId == userId,
-            CanComment = ticket.Status != TicketStatus.Resolved && (isAgent || ticket.CreatedById == userId)
+            CanComment = ticket.Status != TicketStatus.Resolved && (isAgent || ticket.CreatedById == userId),
+            CommentDraft = commentDraft,
+            ResolutionDraft = resolutionDraft
         };
-
-        return View(vm);
     }
 
     private async Task<IReadOnlyList<SelectListItem>> GetActiveCategoryOptionsAsync(
@@ -288,5 +446,22 @@ public class TicketsController(
                 Selected = selectedId.HasValue && c.Id == selectedId.Value
             })
             .ToListAsync(cancellationToken);
+    }
+
+    private static byte[] DecodeRowVersion(string? rowVersion)
+    {
+        if (string.IsNullOrWhiteSpace(rowVersion))
+        {
+            return [];
+        }
+
+        try
+        {
+            return Convert.FromBase64String(rowVersion);
+        }
+        catch (FormatException)
+        {
+            return [];
+        }
     }
 }
