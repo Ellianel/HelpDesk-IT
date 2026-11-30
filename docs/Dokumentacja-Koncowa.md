@@ -6,7 +6,7 @@
 **Temat projektu:** *Projekt i implementacja aplikacji internetowej do obsługi zgłoszeń informatycznych w małej organizacji (HelpDesk IT)*  
 **Autorzy:**  
 - Michał Niekłań *(nr albumu: [DO UZUPEŁNIENIA])*  
-- *[Imię i nazwisko drugiej osoby, nr albumu: DO UZUPEŁNIENIA]*  
+- Marcin Szychta *(nr albumu: [DO UZUPEŁNIENIA])*  
 **Repozytorium GitHub:** https://github.com/Ellianel/HelpDesk-IT  
 **Wersja aplikacji:** `v1.0.0`  
 **Miejsce i rok:** Płock, 2026
@@ -19,7 +19,7 @@ Celem projektu było zaprojektowanie, zaimplementowanie i przetestowanie aplikac
 
 ### Podział prac w zespole *(do uzupełnienia zgodnie z faktycznym wkładem)*
 - **Michał Niekłań:** analiza wymagań, architektura, model danych i migracje, logika biznesowa i kontrolery MVC, konteneryzacja Docker, konfiguracja CI/CD (GitHub Actions), testy automatyczne xUnit oraz weryfikacja wydajności i kopii zapasowej.
-- **[Druga osoba — uzupełnić faktyczny wkład przed oddaniem]:** *(np. przegląd dokumentacji i makiet, testy ręczne dostępności T-12, zrzuty ekranu, przegląd Pull Requestów na GitHubie).*
+- **Marcin Szychta *(uzupełnić faktyczny wkład przed oddaniem)*:** *(np. przegląd dokumentacji i makiet, uruchomienie kontenerowe na drugim środowisku, testy ręczne dostępności T-12, zrzuty ekranu Rysunki 5–11, przegląd Pull Requestów na GitHubie).*
 
 ### Informacja o wykorzystaniu narzędzi AI
 W trakcie prac projektowych wykorzystano asystenta AI jako narzędzie wspierające przy analizie wymagań, redakcji dokumentacji, generowaniu kodu szkieletowego widoków i testów oraz weryfikacji konfiguracji Docker/CI. Każdy fragment kodu, konfiguracji i dokumentacji został sprawdzony, przetestowany (19/19 testów automatycznych, weryfikacja CI oraz uruchomienie w Docker Compose) i przyjęty na odpowiedzialność autorów projektu.
@@ -31,6 +31,24 @@ W trakcie prac projektowych wykorzystano asystenta AI jako narzędzie wspierają
 Pełna analiza problemu, wizja systemu, kryteria sukcesu (`KS-01`–`KS-06`), porównanie rozwiązań konkurencyjnych (GLPI, Zammad), macierz ról, wymagania funkcjonalne (`WF-01`–`WF-15`), niefunkcjonalne (`WN-01`–`WN-13`), wytyczne dostępności (`DA-01`–`DA-10`) oraz przypadki użycia (`PU-01`–`PU-08`) zostały szczegółowo opracowane w dokumencie bazowym [Specyfikacja-HelpDesk.md](Specyfikacja-HelpDesk.md).
 
 **Wizja systemu:** System **HelpDesk IT** jest aplikacją internetową klasy Service Desk w modelu wewnętrznym dla małej organizacji, przeznaczoną dla pracowników zgłaszających problemy, zespołu wsparcia IT oraz administratora kont, odpowiedzialną za rejestrowanie zgłoszeń, śledzenie statusu, komunikację w komentarzach i dokumentowanie rozwiązań.
+
+### 1.1. Scenariusz główny użycia aplikacji
+1. **Konfiguracja początkowa (Administrator):** administrator loguje się na konto startowe (`/Account/Login`), zakłada konta pracownikom z odpowiednimi rolami (`/Users`) oraz weryfikuje słownik aktywnych kategorii zgłoszeń (`/Categories`: *Sprzęt*, *Sieć i VPN*, *Oprogramowanie*, *Konta i dostępy*).
+2. **Rejestracja problemu (Zgłaszający):** pracownik firmy loguje się do systemu, widzi na pulpicie (`/Dashboard`) liczniki wyłącznie własnych zgłoszeń, otwiera formularz `/Tickets/Create`, wybiera kategorię i priorytet (`Niski`, `Średni`, `Wysoki`) i wysyła zgłoszenie. System nadaje status `Nowe` oraz przypisuje autora z sesji.
+3. **Izolacja danych:** zgłaszający może przeglądać i wyszukiwać wyłącznie własne zgłoszenia (`/Tickets`); próba ręcznego wpisania adresu URL z numerem cudzego zgłoszenia kończy się odpowiedzią `HTTP 404 NotFound`.
+4. **Podjęcie obsługi i komunikacja (Pracownik helpdesku):** pracownik wsparcia IT loguje się, na pulpicie widzi statystyki wszystkich spraw organizacji, wybiera nowe zgłoszenie na liście `/Tickets` i klika „Przejmij zgłoszenie” (`/Tickets/Details/{id}`). Zgłoszenie atomowo (z kontrolą współbieżności `RowVersion`) przechodzi w stan `W realizacji` i otrzymuje opiekuna. Zgłaszający i pracownik wymieniają ustalenia w komentarzach.
+5. **Zamknięcie zgłoszenia:** po usunięciu usterki przypisany opiekun wpisuje opis rozwiązania (min. 10 znaków) i zamyka sprawę — status zmienia się na `Rozwiązane`, zapisywany jest znacznik czasu `ResolvedAt`, a możliwość dodawania kolejnych komentarzy zostaje zablokowana.
+
+### 1.2. Role użytkowników i macierz uprawnień
+System obsługuje **trzy łączalne role** (jedno konto może posiadać np. jednocześnie rolę `Pracownik helpdesku` i `Zgłaszający`). Samodzielna rejestracja jest celowo wyłączona — konta zakłada wyłącznie Administrator.
+
+| Rola systemowa | Nazwa w kodzie (`AppRoles`) | Zakres uprawnień | Ograniczenia bezpieczeństwa |
+| --- | --- | --- | --- |
+| **Zgłaszający** | `Requester` | Pulpit własnych spraw (`/Dashboard`), tworzenie zgłoszeń (`/Tickets/Create`), przegląd/filtrowanie własnych spraw, komentarze w otwartych własnych sprawach, zmiana własnego hasła (`/Account/Manage`). | Brak dostępu do cudzych zgłoszeń (`404`), brak możliwości przejmowania i rozwiązywania spraw. |
+| **Pracownik helpdesku** | `Agent` | Pulpit całej organizacji (`/Dashboard`), przegląd/filtrowanie wszystkich zgłoszeń, przejmowanie spraw `Nowe` (`RowVersion`), komentowanie otwartych spraw, rozwiązywanie przypisanych sobie spraw, zmiana hasła. | Nie może rozwiązać sprawy przypisanej do innego pracownika ani przeskoczyć ze stanu `Nowe` wprost do `Rozwiązane`. |
+| **Administrator** | `Admin` | Panel administracyjny (`/Admin`), zakładanie/edycja/dezaktywacja kont i przypisywanie ról (`/Users`), zarządzanie słownikiem kategorii (`/Categories`), zmiana własnego hasła. | Czysty Administrator **nie ma dostępu do `/Tickets`**; nie może dezaktywować ostatniego aktywnego administratora ani odebrać roli `Agent` opiekunowi otwartych spraw. |
+
+*Tabela 1. Role użytkowników i zakres ich uprawnień w aplikacji HelpDesk IT.*
 
 ---
 
@@ -59,7 +77,7 @@ Projekt struktury statycznej, dynamicznej oraz interfejsu użytkownika (opracowa
 | Konteneryzacja | Docker (multi-stage, non-root `app`) + Docker Compose | Odtwarzalne uruchomienie aplikacji z SQL Server 2022 Linux |
 | Testy i CI | xUnit, `WebApplicationFactory`, GitHub Actions [7] | 19 testów integracyjnych, przywracanie `--locked-mode`, budowa obrazu |
 
-*Tabela 1. Zestawienie wykorzystanych technologii i narzędzi w aplikacji HelpDesk IT.*
+*Tabela 2. Zestawienie wykorzystanych technologii i narzędzi w aplikacji HelpDesk IT.*
 
 ---
 
@@ -108,7 +126,38 @@ public class Ticket
 }
 ```
 
-Schemat bazy danych powstaje z migracji `Data/Migrations/20261129164253_InitialSchema.cs`. Dane startowe (role, kategorie domyślne oraz opcjonalne konta demonstracyjne) wprowadza idempotentna klasa `DbInitializer`, pobierając hasła wyłącznie z konfiguracji spoza repozytorium (`user-secrets` lub zmienne środowiskowe).
+| Klasa modelu (`src/HelpDesk.Web/Models/`) | Dziedziczenie / tabela | Kluczowe pola i atrybuty walidacji | Relacje i ograniczenia EF Core |
+| --- | --- | --- | --- |
+| **`ApplicationUser`** | `: IdentityUser` (`AspNetUsers`) | `DisplayName`: `[Required]`, `[StringLength(80, MinimumLength = 2)]`; `IsActive`: `bool` (domyślnie `true`); unikalny `Email` (Identity); polityka hasła: min. 8 zn., małe/wielkie litery, cyfra, znak specjalny | Kolekcje `CreatedTickets`, `AssignedTickets`, `Comments`; konta wyłącznie dezaktywowane (`IsActive = false`) |
+| **`Category`** | `Categories` | `Name`: `[Required]`, `[StringLength(60, MinimumLength = 2)]`; `NormalizedName`: `[Required]`, `[StringLength(60)]` (`Trim().ToUpperInvariant()`); `IsActive`: `bool` (domyślnie `true`) | Unikalny indeks na `NormalizedName`; `1:N` z `Ticket` (`DeleteBehavior.Restrict`) |
+| **`Ticket`** | `Tickets` | `Title`: `[Required]`, `[StringLength(150, MinimumLength = 5)]`; `Description`: `[Required]`, `[StringLength(5000, MinimumLength = 10)]`; `Resolution`: `[StringLength(5000, MinimumLength = 10)]`; `Priority` (`Low`/`Medium`/`High`); `Status` (`New`/`InProgress`/`Resolved`); `RowVersion`: `[Timestamp]` | FK do `Category`, `CreatedBy`, `AssignedTo` (`DeleteBehavior.Restrict`); indeksy na `Status`, `CreatedById`, `AssignedToId`, `CreatedAt` |
+| **`Comment`** | `Comments` | `TicketId`: `[Required]`; `AuthorId`: `[Required]`; `Body`: `[Required]`, `[StringLength(2000, MinimumLength = 1)]`; `CreatedAt`: `DateTimeOffset` (UTC) | FK do `Ticket` i `Author` (`DeleteBehavior.Restrict`); indeks złożony `(TicketId, CreatedAt)` |
+
+*Tabela 3. Zestawienie klas modelu danych i reguł walidacji w aplikacji HelpDesk IT.*
+
+#### 3.2.1. Migracja bazy danych (`InitialSchema`) i inicjalizacja danych (`DbInitializer`)
+Schemat bazy danych powstaje w podejściu **Code-First** z migracji `Data/Migrations/20261129164253_InitialSchema.cs` wygenerowanej na podstawie `ApplicationDbContext` (z wykorzystaniem `DesignTimeDbContextFactory`). Migracja tworzy komplet tabel ASP.NET Core Identity (`AspNetUsers` rozszerzoną o kolumny `DisplayName` i `IsActive`, `AspNetRoles`, `AspNetUserRoles`, `AspNetUserClaims`, `AspNetRoleClaims`, `AspNetUserLogins`, `AspNetUserTokens`) oraz tabele domenowe `Categories`, `Tickets` (z kolumną współbieżności `rowversion`) i `Comments` wraz ze wszystkimi kluczami obcymi `Restrict` oraz indeksami wydajnościowymi.
+
+Zastosowanie migracji odbywa się dwojako:
+- **lokalnie (SQL Server LocalDB):** poleceniem `dotnet ef database update --project src/HelpDesk.Web` (lub `Update-Database` w Konsoli menedżera pakietów Visual Studio),
+- **w kontenerach (Docker Compose + SQL Server 2022 Linux):** automatycznie przy starcie aplikacji dzięki fladze `Database:AutoMigrate = true` (`await db.Database.MigrateAsync()`).
+
+Po utworzeniu schematu uruchamiana jest idempotentna klasa `DbInitializer`, która bez duplikowania rekordów zakłada 3 role (`Admin`, `Agent`, `Requester`), 4 domyślne kategorie oraz opcjonalne konta i zgłoszenia demonstracyjne, pobierając hasła wyłącznie spoza repozytorium (`user-secrets` lub zmienne środowiskowe `.env`).
+
+#### 3.2.2. Zestawienie kontrolerów MVC, serwisów i widoków Razor
+Warstwa prezentacji opiera się na wspólnym szablonie `Views/Shared/_Layout.cshtml` (menu kontekstowe zależne od roli, skip-link i pasek dostępności `Kontrast` / `A+` / `Domyślne` obsługiwany przez `wwwroot/js/accessibility.js` i `wwwroot/css/site.css`), plikach `_ViewStart.cshtml` i `_ViewImports.cshtml` (Tag Helpers) oraz dedykowanych **ViewModelach** w `ViewModels/` chroniących przed over-postingiem. Złożoną logikę domenową wydzielono z kontrolerów do serwisów `TicketWorkflowService` i `UserManagementService`.
+
+| Kontroler (`Controllers/`) | Trasy / akcje główne | Wymagana rola | Powiązane widoki Razor (`Views/`) | Odpowiedzialność |
+| --- | --- | --- | --- | --- |
+| **`AccountController`** | `/Account/Login`, `Logout`, `Manage`, `AccessDenied` | Anonimowy / zalogowany | `Account/Login.cshtml`, `Manage.cshtml`, `AccessDenied.cshtml` | Uwierzytelnianie cookie, blokada po 5 błędach, bezpieczny `ReturnUrl`, zmiana własnego hasła (`E-01`, `E-08`). |
+| **`DashboardController`** | `/Dashboard` (`Index`) | `Requester` lub `Agent` | `Dashboard/Index.cshtml` | Pulpit z licznikami statusów (`Nowe`, `W realizacji`, `Rozwiązane`) dopasowanymi do zakresu roli (`E-02`). |
+| **`TicketsController`** | `/Tickets` (`Index`, `Create`, `Details`, `Claim`, `AddComment`, `Resolve`) | `Requester` lub `Agent` | `Tickets/Index.cshtml`, `Create.cshtml`, `Details.cshtml` | Lista z filtrami/paginacją/kartami mobile, tworzenie PRG, izolacja `404`, delegacja akcji cyklu życia do `TicketWorkflowService` (`E-03`–`E-05`). |
+| **`AdminController`** | `/Admin` (`Index`) | `Admin` | `Admin/Index.cshtml` | Ekran startowy panelu administratora z odnośnikami do modułów kont i kategorii. |
+| **`UsersController`** | `/Users` (`Index`, `Create`, `Edit`) | `Admin` | `Users/Index.cshtml`, `Create.cshtml`, `Edit.cshtml` | Zakładanie, edycja, role i dezaktywacja kont poprzez `UserManagementService` (`E-06`). |
+| **`CategoriesController`** | `/Categories` (`Index`, `Create`, `Edit`, `ToggleActive`) | `Admin` | `Categories/Index.cshtml`, `Edit.cshtml` | Zarządzanie słownikiem kategorii, normalizacja nazw i dezaktywacja bez usuwania (`E-07`). |
+| **`HomeController`** | `/`, `/Home/Info`, `/Home/Error` | Anonimowy / zalogowany | `Home/Info.cshtml`, `Error.cshtml` | Przekierowanie startowe wg roli, deklaracja dostępności WCAG i cookies (`E-09`), bezpieczna strona błędów. |
+
+*Tabela 4. Zestawienie kontrolerów ASP.NET Core MVC, widoków Razor i uprawnień w aplikacji HelpDesk IT.*
 
 ---
 
@@ -338,7 +387,10 @@ Wszystkie wymagania obowiązkowe (`WF-01`–`WF-15`, `WN-01`–`WN-07`, `WN-09`,
 ## 8. Spisy tabel, rysunków i listingów kodu
 
 ### Spis tabel
-- **Tabela 1.** Zestawienie wykorzystanych technologii i narzędzi w aplikacji HelpDesk IT (rozdział 3.1).
+- **Tabela 1.** Role użytkowników i zakres ich uprawnień w aplikacji HelpDesk IT (rozdział 1.2).
+- **Tabela 2.** Zestawienie wykorzystanych technologii i narzędzi w aplikacji HelpDesk IT (rozdział 3.1).
+- **Tabela 3.** Zestawienie klas modelu danych i reguł walidacji w aplikacji HelpDesk IT (rozdział 3.2).
+- **Tabela 4.** Zestawienie kontrolerów ASP.NET Core MVC, widoków Razor i uprawnień w aplikacji HelpDesk IT (rozdział 3.2.2).
 - *(Tabele wymagań i wyników testów: [Specyfikacja-HelpDesk.md](Specyfikacja-HelpDesk.md) oraz [Raport-Testow.md](Raport-Testow.md)).*
 
 ### Spis rysunków
