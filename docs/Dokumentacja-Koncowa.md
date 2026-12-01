@@ -5,8 +5,8 @@
 **Przedmiot:** Programowanie aplikacji internetowych  
 **Temat projektu:** *Projekt i implementacja aplikacji internetowej do obsługi zgłoszeń informatycznych w małej organizacji (HelpDesk IT)*  
 **Autorzy:**  
-- Michał Niekłań *(nr albumu: [DO UZUPEŁNIENIA])*  
-- Marcin Szychta *(nr albumu: [DO UZUPEŁNIENIA])*  
+- Michał Niekłań *(nr albumu: 52512)*  
+- Marcin Szychta *(nr albumu: 54421)*  
 **Repozytorium GitHub:** https://github.com/Ellianel/HelpDesk-IT  
 **Wersja aplikacji:** `v1.0.0`  
 **Miejsce i rok:** Płock, 2026
@@ -403,7 +403,7 @@ Wszystkie wymagania obowiązkowe (`WF-01`–`WF-15`, `WN-01`–`WN-07`, `WN-09`,
 - **Rysunek 7.** Formularz nowego zgłoszenia `E-04` *(zrzut do wstawienia)*.
 - **Rysunek 8.** Szczegóły zgłoszenia `E-05` z komentarzami i rozwiązaniem *(zrzut do wstawienia)*.
 - **Rysunek 9.** Panel administracyjny: konta `E-06` i kategorie `E-07` *(zrzut do wstawienia)*.
-- **Rysunek 10.** Moje konto `E-08` oraz informacje/dostępność `E-09` w wysokim kontrastem *(zrzut do wstawienia)*.
+- **Rysunek 10.** Moje konto `E-08` oraz informacje/dostępność `E-09` w wysokim kontraście *(zrzut do wstawienia)*.
 - **Rysunek 11.** Potok GitHub Actions CI oraz kontenery Docker Compose *(zrzut do wstawienia)*.
 - **Rysunek 12.** Mapa ekranów i przepływów nawigacyjnych aplikacji HelpDesk IT (rozdział 4).
 

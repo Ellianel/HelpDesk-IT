@@ -3,7 +3,7 @@
 **Aplikacja:** HelpDesk IT  
 **Przedmiot:** Programowanie aplikacji internetowych  
 **Uczelnia:** Szkoła Wyższa im. Pawła Włodkowica w Płocku, kierunek Informatyka  
-**Autorzy i numery albumów:** projekt grupowy, dwie osoby — dane do uzupełnienia  
+**Autorzy i numery albumów:** Michał Niekłań (nr albumu: 52512), Marcin Szychta (nr albumu: 54421)  
 **Wersja:** 1.0 — implementacja v1.0.0, testy i dokumentacja końcowa, 29.11.2026  
 **Status:** aplikacja zaimplementowana (100% MUST + rozszerzenia SHOULD), 19/19 testów automatycznych zaliczonych. Wyniki testów w [Raport-Testow.md](Raport-Testow.md), dokumentacja realizacji w [Dokumentacja-Koncowa.md](Dokumentacja-Koncowa.md). Do uzupełnienia przed oddaniem: dane autorów/podział prac (`DO-04`), zrzuty ekranu oraz ręczny audyt `T-12`.
 
