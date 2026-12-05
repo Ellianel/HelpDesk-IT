@@ -197,7 +197,8 @@ builder.Services.AddControllersWithViews(options =>
 });
 ```
 
-*Rysunek 5. [MIEJSCE NA ZRZUT EKRANU] Ekran logowania `E-01` (z ogólnym komunikatem błędu) oraz odpowiedź JSON endpointu `/health`.*
+*Rysunek 5. <img width="628" height="756" alt="image" src="https://github.com/user-attachments/assets/c20cfffa-7668-4af0-b025-ccfa5387ebbd" />
+ Ekran logowania `E-01` (z ogólnym komunikatem błędu) oraz odpowiedź JSON endpointu `/health`.*
 
 ---
 
