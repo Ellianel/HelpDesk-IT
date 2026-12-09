@@ -50,6 +50,42 @@ System obsługuje **trzy łączalne role** (jedno konto może posiadać np. jedn
 
 *Tabela 1. Role użytkowników i zakres ich uprawnień w aplikacji HelpDesk IT.*
 
+### 1.3. Wymagania ogólne i grupa docelowa
+Aplikacja obsługuje jedną organizację, ma polskojęzyczny interfejs i działa w przeglądarce na komputerze oraz telefonie. Dane przechowuje w SQL Server. Bez logowania dostępne są tylko ekran logowania i informacje o aplikacji (`/Home/Info`). Wersja zaliczeniowa jest demonstracją lokalną na danych fikcyjnych, uruchamianą z Visual Studio (LocalDB) albo w Docker Compose.
+
+Grupy docelowe przyjęto jako założenie projektowe (bez badań z użytkownikami):
+- **Pracownicy organizacji** chcą szybko zgłosić problem i sprawdzić postęp; znają podstawy obsługi przeglądarki. Dlatego formularz jest krótki, a lista pokazuje tylko ich sprawy i zrozumiałe statusy.
+- **Pracownicy helpdesku** obsługują wiele spraw naraz i potrzebują jasnego podziału odpowiedzialności. Mają wyszukiwanie, filtry, stronicowanie i przypisanie opiekuna.
+- **Administrator** utrzymuje konta, role i kategorie w osobnym panelu, z ochroną przed odebraniem uprawnień ostatniemu administratorowi.
+- **Osoby korzystające z klawiatury, powiększenia tekstu i czytnika ekranu** są uwzględnione w wymaganiach dostępności (rozdział 1.6).
+
+### 1.4. Rozwiązania konkurencyjne
+Na rynku działają dojrzałe systemy klasy Service Desk. Porównano dwa popularne rozwiązania open source na podstawie ich oficjalnych opisów funkcji [13, 14]:
+- **GLPI** łączy obsługę zgłoszeń z inwentaryzacją sprzętu i oprogramowania oraz zarządzaniem zasobami IT.
+- **Zammad** skupia się na komunikacji z użytkownikami: wiele kanałów kontaktu, baza wiedzy, historia zmian i integracje przez API.
+- **HelpDesk IT** realizuje tylko podstawowy proces jednej organizacji: zgłoszenie, przejęcie, komentarze, rozwiązanie, kategorie i role.
+
+Własna aplikacja nie ma przewagi funkcjonalnej ani kosztowej nad tymi produktami. Uzasadnieniem jest cel dydaktyczny: ograniczony, jawnie zdefiniowany proces, który można w całości zaprojektować, zaimplementować i przetestować, a następnie wykorzystać jako obiekt badań w pracy inżynierskiej.
+
+### 1.5. Wymagania funkcjonalne i niefunkcjonalne
+Pełne tabele z kryteriami odbioru (`WF-01`–`WF-15`, `WN-01`–`WN-13`) zawiera specyfikacja projektu ([Specyfikacja-HelpDesk.md](Specyfikacja-HelpDesk.md)). Najważniejsze wymagania funkcjonalne:
+- **Konta (`WF-01`–`WF-03`):** logowanie i wylogowanie, zakładanie kont i nadawanie ról wyłącznie przez administratora, dezaktywacja konta działająca także w otwartej sesji, zmiana własnego hasła.
+- **Zgłoszenia (`WF-04`–`WF-07`):** formularz z tytułem, opisem, aktywną kategorią i priorytetem; lista z wyszukiwaniem po tytule lub numerze, filtrami statusu, priorytetu i kategorii oraz stronicowaniem po 20 pozycji; szczegóły widoczne tylko dla uprawnionych.
+- **Proces obsługi (`WF-08`–`WF-11`):** komentarze, przejęcie sprawy z kontrolą współbieżności, rozwiązanie wyłącznie przez przypisanego opiekuna, brak możliwości ominięcia przejść statusu.
+- **Administracja i pozostałe (`WF-12`–`WF-15`):** słownik kategorii z dezaktywacją, pulpit z licznikami zależnymi od roli, przełączniki dostępności, migracje i dane startowe bez duplikatów.
+
+Najważniejsze wymagania niefunkcjonalne:
+- **Bezpieczeństwo (`WN-02`–`WN-04`, `WN-11`, `WN-12`):** autoryzacja po stronie serwera dla każdego obiektu, tokeny anty-CSRF, brak `Html.Raw` dla danych użytkownika, zapytania wyłącznie przez LINQ, sekrety poza repozytorium, logi zdarzeń bezpieczeństwa bez haseł.
+- **Trwałość i odtwarzalność (`WN-05`, `WN-09`):** klucze obce, kontrola konfliktów aktualizacji, opisane uruchomienie oraz próba kopii zapasowej z odtworzeniem.
+- **Interfejs i wydajność (`WN-07`, `WN-08`):** ekrany sprawdzone przy szerokości 360, 768 i 1440 px oraz powiększeniu 200%; mediana czasu odpowiedzi listy i szczegółów do 1 s przy 1000 zgłoszeń.
+- **Technologia i powtarzalna budowa (`WN-01`, `WN-13`):** .NET 10 z wersją SDK przypiętą w `global.json`, centralnie zarządzane i zamrożone wersje pakietów, potok CI, który przy każdym pushu buduje aplikację, uruchamia testy i tworzy obraz kontenera.
+
+### 1.6. Wymagania prawne, interfejsu i dostępności
+- **Dostępność cyfrowa:** celem jest zgodność z WCAG 2.2 na poziomie AA [9] zgodnie z zarządzeniem Rektora w sprawie dostępności cyfrowej [10]. Wymagania `DA-01`–`DA-10` obejmują pełną obsługę klawiaturą z widocznym fokusem, etykiety pól i tekstowe komunikaty błędów, statusy nieoparte wyłącznie na kolorze, kontrast tekstu co najmniej 4,5:1, działanie przy powiększeniu 200% i szerokości 320 px, odnośnik „Przejdź do treści głównej”, przełączniki kontrastu i wielkości tekstu oraz odnośnik do deklaracji dostępności w stopce.
+- **Deklaracja dostępności:** wersja demonstracyjna nie jest wdrażana produkcyjnie, dlatego deklaracja na ekranie `E-09` ma charakter wzorcowy i nie jest deklaracją zgodności z ustawą o dostępności cyfrowej [12].
+- **Dane i pliki cookie:** demonstracja używa wyłącznie danych fikcyjnych. Aplikacja zapisuje tylko niezbędne pliki cookie (sesja logowania i token anty-CSRF), a preferencje dostępności przechowuje w przeglądarce (`localStorage`). Formularz zgłoszenia ostrzega przed wpisywaniem haseł. Przed realnym wdrożeniem trzeba ustalić administratora danych i okresy przechowywania zgodnie z RODO.
+- **Interfejs:** język polski, tytuły stron w formacie „Nazwa ekranu – HelpDesk IT”, odnośniki zrozumiałe poza kontekstem i responsywny układ, w którym lista zgłoszeń na wąskim ekranie zamienia się w karty.
+
 ---
 
 ## 2. Diagramy projektu i prototypy interfejsu
@@ -197,8 +233,9 @@ builder.Services.AddControllersWithViews(options =>
 });
 ```
 
-*Rysunek 5. <img width="628" height="756" alt="image" src="https://github.com/user-attachments/assets/c20cfffa-7668-4af0-b025-ccfa5387ebbd" />
- Ekran logowania `E-01` (z ogólnym komunikatem błędu) oraz odpowiedź JSON endpointu `/health`.*
+![Ekran logowania z komunikatem walidacji](zrzuty/rys05-logowanie.png)
+
+*Rysunek 5. Ekran logowania `E-01` (z ogólnym komunikatem błędu) oraz odpowiedź JSON endpointu `/health`.*
 
 ---
 
@@ -225,8 +262,15 @@ if (!string.IsNullOrWhiteSpace(trimmedQuery))
 }
 ```
 
-*Rysunek 6. [MIEJSCE NA ZRZUT EKRANU] Ekran `E-02` (Pulpit z licznikami) oraz `E-03` (Lista zgłoszeń z filtrami na desktopie i w układzie kart mobilnych `360 px`).*  
-*Rysunek 7. [MIEJSCE NA ZRZUT EKRANU] Ekran `E-04` (Formularz nowego zgłoszenia z ostrzeżeniem o hasłach i walidacją).*
+![Pulpit z licznikami – widok na komputerze](zrzuty/rys06-pulpit.png)
+
+![Pulpit – widok mobilny 360 px](zrzuty/rys06b-pulpit-mobile.png)
+
+*Rysunek 6. Ekran `E-02` (Pulpit z licznikami) oraz `E-03` (Lista zgłoszeń z filtrami na desktopie i w układzie kart mobilnych `360 px`).*
+
+![Formularz nowego zgłoszenia](zrzuty/rys07-nowe-zgloszenie.png)
+
+*Rysunek 7. Ekran `E-04` (Formularz nowego zgłoszenia z ostrzeżeniem o hasłach i walidacją).*
 
 ---
 
@@ -260,7 +304,9 @@ catch (DbUpdateConcurrencyException)
 }
 ```
 
-*Rysunek 8. [MIEJSCE NA ZRZUT EKRANU] Ekran `E-05` (Szczegóły zgłoszenia: przejęcie, historia komentarzy oraz formularz rozwiązania sprawy).*
+![Szczegóły zgłoszenia z komentarzami i rozwiązaniem](zrzuty/rys08-szczegoly-zgloszenia.png)
+
+*Rysunek 8. Ekran `E-05` (Szczegóły zgłoszenia: przejęcie, historia komentarzy oraz formularz rozwiązania sprawy).*
 
 ---
 
@@ -293,8 +339,17 @@ if (currentlyAgent && (!desiredActive || !willBeAgent))
 
 Użytkownik każdej roli może samodzielnie zmienić hasło na ekranie `E-08` (`AccountController.Manage`), co wymaga podania poprawnego bieżącego hasła i spełnienia polityki złożoności.
 
-*Rysunek 9. [MIEJSCE NA ZRZUT EKRANU] Ekrany `E-06` (Lista i edycja kont z ostrzeżeniem o otwartych sprawach) oraz `E-07` (Słownik kategorii).*  
-*Rysunek 10. [MIEJSCE NA ZRZUT EKRANU] Ekran `E-08` (Moje konto — zmiana hasła) oraz `E-09` (Informacje, deklaracja dostępności i tryb Wysokiego kontrastu).*
+![Zarządzanie kontami i rolami](zrzuty/rys09-admin-konta.png)
+
+![Zarządzanie kategoriami](zrzuty/rys09b-admin-kategorie.png)
+
+*Rysunek 9. Ekrany `E-06` (Lista i edycja kont z ostrzeżeniem o otwartych sprawach) oraz `E-07` (Słownik kategorii).*
+
+![Moje konto – zmiana hasła](zrzuty/rys10-moje-konto.png)
+
+![Informacje o aplikacji w trybie wysokiego kontrastu](zrzuty/rys10b-informacje-kontrast.png)
+
+*Rysunek 10. Ekran `E-08` (Moje konto — zmiana hasła) oraz `E-09` (Informacje, deklaracja dostępności i tryb Wysokiego kontrastu).*
 
 ---
 
@@ -382,6 +437,8 @@ Wszystkie wymagania obowiązkowe (`WF-01`–`WF-15`, `WN-01`–`WN-07`, `WN-09`,
 10. *Zarządzenie nr 14/2021 Rektora SWPW w Płocku z dnia 30.09.2021 r. w sprawie zasad zapewniania dostępności cyfrowej*, materiały przedmiotu.
 11. OWASP Foundation, *OWASP Top Ten & Cheat Sheet Series (CSRF, XSS, Broken Access Control)*, https://cheatsheetseries.owasp.org/ (dostęp: 29.11.2026).
 12. *Ustawa z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych* (tekst jedn. Dz.U. 2023 poz. 1440).
+13. GLPI Project, *GLPI — Features*, https://www.glpi-project.org/en/features/ (dostęp: 08.11.2026).
+14. Zammad, *Zammad — Product features*, https://zammad.com/en/product/features (dostęp: 08.11.2026).
 
 ---
 
@@ -399,12 +456,12 @@ Wszystkie wymagania obowiązkowe (`WF-01`–`WF-15`, `WN-01`–`WN-07`, `WN-09`,
 - **Rysunek 2.** Diagram związków encji ERD (`docs/diagramy/diagram-erd.svg`).
 - **Rysunek 3.** Diagram sekwencji UML procesu obsługi zgłoszenia (`docs/diagramy/diagram-sekwencji-procesu.svg`).
 - **Rysunek 4.** Makiety kluczowych ekranów `E-02`–`E-05` i mobile (`docs/makiety/makiety-helpdesk.html`).
-- **Rysunek 5.** Ekran logowania `E-01` i odpowiedź `/health` *(zrzut do wstawienia)*.
-- **Rysunek 6.** Pulpit `E-02` i Lista zgłoszeń `E-03` (desktop + mobile) *(zrzut do wstawienia)*.
-- **Rysunek 7.** Formularz nowego zgłoszenia `E-04` *(zrzut do wstawienia)*.
-- **Rysunek 8.** Szczegóły zgłoszenia `E-05` z komentarzami i rozwiązaniem *(zrzut do wstawienia)*.
-- **Rysunek 9.** Panel administracyjny: konta `E-06` i kategorie `E-07` *(zrzut do wstawienia)*.
-- **Rysunek 10.** Moje konto `E-08` oraz informacje/dostępność `E-09` w wysokim kontraście *(zrzut do wstawienia)*.
+- **Rysunek 5.** Ekran logowania `E-01` i odpowiedź `/health` (`docs/zrzuty/rys05-logowanie.png`).
+- **Rysunek 6.** Pulpit `E-02` i Lista zgłoszeń `E-03` (desktop + mobile) (`docs/zrzuty/rys06-pulpit.png`, `rys06b-pulpit-mobile.png`).
+- **Rysunek 7.** Formularz nowego zgłoszenia `E-04` (`docs/zrzuty/rys07-nowe-zgloszenie.png`).
+- **Rysunek 8.** Szczegóły zgłoszenia `E-05` z komentarzami i rozwiązaniem (`docs/zrzuty/rys08-szczegoly-zgloszenia.png`).
+- **Rysunek 9.** Panel administracyjny: konta `E-06` i kategorie `E-07` (`docs/zrzuty/rys09-admin-konta.png`, `rys09b-admin-kategorie.png`).
+- **Rysunek 10.** Moje konto `E-08` oraz informacje/dostępność `E-09` w wysokim kontraście (`docs/zrzuty/rys10-moje-konto.png`, `rys10b-informacje-kontrast.png`).
 - **Rysunek 11.** Potok GitHub Actions CI oraz kontenery Docker Compose *(zrzut do wstawienia)*.
 - **Rysunek 12.** Mapa ekranów i przepływów nawigacyjnych aplikacji HelpDesk IT (rozdział 4).
 

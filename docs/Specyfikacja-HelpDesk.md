@@ -113,7 +113,7 @@ Wymagania WF-01–WF-15 tworzą proponowany zakres podstawowy. Szczegółowe tes
 
 | ID | Wymaganie | Kryterium odbioru |
 | --- | --- | --- |
-| WN-01 | Technologia | MVC na .NET 10, EF Core z SQL Server, Identity, Razor i Bootstrap. Budowa działa na wersji SDK przypiętej w global.json. Kod nie zależy od funkcji dostępnych tylko w Windows. |
+| WN-01 | Technologia | MVC na .NET 10, EF Core z SQL Server, Identity, Razor i własny arkusz stylów CSS (bez frameworka Bootstrap, aby mieć pełną kontrolę nad kontrastem, fokusem i trybem wysokiego kontrastu). Budowa działa na wersji SDK przypiętej w global.json. Kod nie zależy od funkcji dostępnych tylko w Windows. |
 | WN-02 | Uprawnienia serwerowe | Chronione żądania sprawdzają sesję, rolę i dostęp do obiektu. Ukrycie przycisku nie zastępuje autoryzacji. Testy obejmują odczyt i zmianę danych. |
 | WN-03 | Bezpieczeństwo formularzy i zapytań | Walidacja działa bez JavaScript. Operacje zmieniające dane wymagają tokena anty-CSRF. Opisy i komentarze są zwykłym tekstem; widoki nie używają Html.Raw dla danych użytkownika. Wyszukiwanie i filtry korzystają wyłącznie z LINQ lub zapytań parametryzowanych, bez składania SQL z tekstu. Przekierowanie po logowaniu prowadzi tylko do adresów lokalnych. |
 | WN-04 | Hasła i konfiguracja | Identity obsługuje hasła. Sekrety nie trafiają do kodu ani logów. Działa HTTPS. Polityka haseł i blokady logowania jest opisana i przetestowana. |
@@ -379,7 +379,7 @@ Pierwsze makiety obejmują E-02, E-03, E-04 i E-05 na komputerze oraz reprezenta
 | Warstwa | Wybór |
 | --- | --- |
 | Aplikacja | C#, ASP.NET Core MVC, .NET 10 |
-| Interfejs | Razor, Bootstrap, niewielkie skrypty JavaScript |
+| Interfejs | Razor, własny arkusz stylów CSS (bez Bootstrapa), niewielkie skrypty JavaScript |
 | Dane | EF Core 10; SQL Server LocalDB w codziennej pracy na Windows, SQL Server w kontenerze dla testów integracyjnych i docker-compose |
 | Konta | ASP.NET Core Identity z rolami |
 | Narzędzia | Visual Studio Community 2026, Git, GitHub, GitHub Actions |

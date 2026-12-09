@@ -37,26 +37,26 @@ Aplikacja realizuje pełny cykl życia zgłoszenia (**`Nowe` → `W realizacji` 
 
 ## Podgląd aplikacji (zrzuty ekranu)
 
-> **TODO (Marcin — PR #5):** zapisz poniższe zrzuty w katalogu `docs/zrzuty/`, a następnie usuń komentarze HTML `<!-- ... -->` i tę ramkę, żeby obrazki wyświetlały się bezpośrednio na GitHubie.
+### 1. Pulpit (`E-02`) – komputer i telefon (`360 px`)
+![Pulpit z licznikami zgłoszeń](docs/zrzuty/rys06-pulpit.png)
 
-### 1. Pulpit i lista zgłoszeń (`E-02`, `E-03`)
-*Do dodania: `docs/zrzuty/rys06-pulpit-i-lista.png` (widok desktop dla `helpdesk@example.local`) oraz `docs/zrzuty/rys06b-lista-mobile.png` (układ kart w DevTools `360×800`).*
-<!-- ![Pulpit i lista zgłoszeń](docs/zrzuty/rys06-pulpit-i-lista.png) -->
-<!-- ![Lista zgłoszeń — widok mobilny 360 px](docs/zrzuty/rys06b-lista-mobile.png) -->
+![Pulpit w widoku mobilnym 360 px](docs/zrzuty/rys06b-pulpit-mobile.png)
 
-### 2. Szczegóły zgłoszenia, komentarze i rozwiązanie (`E-05`)
-*Do dodania: `docs/zrzuty/rys08-szczegoly-zgloszenia.png` (widok `/Tickets/Details/{id}` z opisem, komentarzami i sekcją przejęcia/rozwiązania).*
-<!-- ![Szczegóły zgłoszenia](docs/zrzuty/rys08-szczegoly-zgloszenia.png) -->
+### 2. Nowe zgłoszenie (`E-04`)
+![Formularz nowego zgłoszenia z ostrzeżeniem o danych poufnych](docs/zrzuty/rys07-nowe-zgloszenie.png)
 
-### 3. Panel administracyjny — konta i kategorie (`E-06`, `E-07`)
-*Do dodania: `docs/zrzuty/rys09-admin-konta-kategorie.png` (widok `/Users` oraz `/Categories` dla `admin@helpdesk.local`).*
-<!-- ![Panel administracyjny](docs/zrzuty/rys09-admin-konta-kategorie.png) -->
+### 3. Szczegóły zgłoszenia, komentarze i rozwiązanie (`E-05`)
+![Szczegóły zgłoszenia z komentarzami i opisem rozwiązania](docs/zrzuty/rys08-szczegoly-zgloszenia.png)
 
-### 4. Dostępność WCAG 2.2 AA — tryb wysokiego kontrastu i `A+` (`E-08`, `E-09`)
-*Do dodania: `docs/zrzuty/rys10-moje-konto-i-kontrast.png` (ekran `/Account/Manage` lub `/Home/Info` z włączonym trybem `Kontrast` + `A+`).*
-<!-- ![Tryb wysokiego kontrastu i powiększonego tekstu](docs/zrzuty/rys10-moje-konto-i-kontrast.png) -->
+### 4. Panel administracyjny – konta i kategorie (`E-06`, `E-07`)
+![Zarządzanie kontami i rolami](docs/zrzuty/rys09-admin-konta.png)
 
-*(Pozostałe zrzuty dokumentacyjne: `rys05-logowanie-i-health.png`, `rys07-nowe-zgloszenie.png`, `rys11-ci-i-docker.png` trafiają do [Dokumentacja-Koncowa.md](docs/Dokumentacja-Koncowa.md).)*
+![Zarządzanie kategoriami](docs/zrzuty/rys09b-admin-kategorie.png)
+
+### 5. Dostępność WCAG 2.2 AA – tryb wysokiego kontrastu (`E-09`)
+![Strona informacji w trybie wysokiego kontrastu](docs/zrzuty/rys10b-informacje-kontrast.png)
+
+*(Wszystkie zrzuty ekranu, w tym ekran logowania i „Moje konto”, są w katalogu [`docs/zrzuty/`](docs/zrzuty/) i w [Dokumentacja-Koncowa.md](docs/Dokumentacja-Koncowa.md).)*
 
 ---
 
