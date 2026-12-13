@@ -5,7 +5,7 @@
 **Uczelnia:** Szkoła Wyższa im. Pawła Włodkowica w Płocku, kierunek Informatyka  
 **Autorzy i numery albumów:** Michał Niekłań (nr albumu: 52512), Marcin Szychta (nr albumu: 54421)  
 **Wersja:** 1.0 — implementacja v1.0.0, testy i dokumentacja końcowa, 29.11.2026  
-**Status:** aplikacja zaimplementowana (100% MUST + rozszerzenia SHOULD), 19/19 testów automatycznych zaliczonych. Wyniki testów w [Raport-Testow.md](Raport-Testow.md), dokumentacja realizacji w [Dokumentacja-Koncowa.md](Dokumentacja-Koncowa.md). Do uzupełnienia przed oddaniem: dane autorów/podział prac (`DO-04`), zrzuty ekranu oraz ręczny audyt `T-12`.
+**Status:** aplikacja zaimplementowana (100% MUST + rozszerzenia SHOULD), 19/19 testów automatycznych zaliczonych. Wyniki testów w [Raport-Testow.md](Raport-Testow.md), dokumentacja realizacji w [Dokumentacja-Koncowa.md](Dokumentacja-Koncowa.md). Dane autorów, podział prac (`DO-04`) oraz zrzuty ekranu `Rys. 5–11` są uzupełnione; przed oddaniem pozostaje ręczny audyt dostępności `T-12` (klawiatura, powiększenie 200%, Narrator).
 
 ## 1. Geneza i cel pracy
 
@@ -38,7 +38,7 @@ Są to proponowane kryteria odbioru, a nie wyniki już przeprowadzonych badań.
 
 ### 1.4. Zespół i podział prac
 
-Projekt jest realizowany w grupie dwuosobowej, zgłoszonej w kursie. Temat jest własny. Główny wykonawca odpowiada za analizę, projekt, implementację, testy i dokumentację. Zakres udziału drugiej osoby zostanie opisany zgodnie z faktycznym wkładem przed oddaniem projektu. Podział prac i sposób wykorzystania AI zostaną opisane w dokumentacji końcowej.
+Projekt jest realizowany w grupie dwuosobowej, zgłoszonej w kursie. Temat jest własny. Michał Niekłań odpowiada za analizę, projekt, implementację, konteneryzację, potok CI, testy automatyczne oraz weryfikację wydajności i kopii zapasowej; Marcin Szychta odpowiada za przegląd dokumentacji i makiet, uruchomienie i testy funkcjonalne aplikacji, wykonanie zrzutów ekranu (`Rys. 5–10`) oraz aktualizację dokumentacji końcowej. Szczegółowy podział prac i informacja o wykorzystaniu AI znajdują się w [Dokumentacja-Koncowa.md](Dokumentacja-Koncowa.md).
 
 ## 2. Analiza zadania
 
@@ -476,7 +476,7 @@ Demonstracja: administrator przygotowuje konta i kategorię; zgłaszający tworz
 | DO-01 | Terminy przesłania opisu projektu, adresu repozytorium i oddania całości | Otwarte — sprawdzić terminy zadań w kursie |
 | DO-02 | Obowiązywanie układu pracy z 2025 r. | Ustalone — materiał pomocniczy; podstawą jest szablon DOCX |
 | DO-03 | Publiczne wdrożenie | Ustalone — lokalna demonstracja, możliwe uruchomienie w kontenerze |
-| DO-04 | Autorzy | Ustalone — grupa dwuosobowa; dane i podział prac do uzupełnienia |
+| DO-04 | Autorzy | Zamknięte — Michał Niekłań (52512) i Marcin Szychta (54421); podział prac opisany w sekcji 1.4 oraz w [Dokumentacja-Koncowa.md](Dokumentacja-Koncowa.md) |
 | DO-05 | Repozytorium, licencja i oświadczenie AI | Częściowo — GitHub obowiązkowy; widoczność, licencja i forma oświadczenia AI do ustalenia. Repozytorium publiczne ułatwia analizę kodu w GitHub i publikację obrazu w GHCR, ale wymaga bezwzględnego braku sekretów w historii |
 | DO-06 | Wykorzystanie aplikacji w pracy inżynierskiej | Otwarte — zgoda promotora i prowadzącego; opis autorstwa, bo projekt przedmiotowy jest grupowy, a praca indywidualna |
 | DO-07 | Zakres oceny dostępności | Kontrole startowe i uczelniana lista; cel WCAG 2.2 AA bez deklarowania zgodności |

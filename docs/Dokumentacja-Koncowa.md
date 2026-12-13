@@ -17,9 +17,9 @@
 
 Celem projektu było zaprojektowanie, zaimplementowanie i przetestowanie aplikacji internetowej **HelpDesk IT** wspierającej obsługę zgłoszeń informatycznych w małej organizacji. Aplikacja powstała w technologii **ASP.NET Core MVC (.NET 10)** z wykorzystaniem **Entity Framework Core 10**, **SQL Server** oraz **ASP.NET Core Identity** [1, 2, 3]. Obsługuje trzy łączalne role (`Zgłaszający`, `Pracownik helpdesku`, `Administrator`), pełny cykl życia zgłoszenia (`Nowe → W realizacji → Rozwiązane`) z kontrolą współbieżności `RowVersion`, komunikację w komentarzach, zarządzanie słownikiem kategorii oraz administrację kontami z ochroną ostatniego administratora i opiekuna otwartych spraw. Projekt od początku posiada potok CI w GitHub Actions (przywracanie pakietów w trybie `--locked-mode`, budowa, 19 testów automatycznych, budowa obrazu kontenera) oraz konfigurację `Dockerfile` (użytkownik non-root) i `docker-compose.yml` z SQL Server dla Linux, co przygotowuje aplikację jako obiekt badań w planowanej pracy inżynierskiej z obszaru DevSecOps.
 
-### Podział prac w zespole *(do uzupełnienia zgodnie z faktycznym wkładem)*
+### Podział prac w zespole
 - **Michał Niekłań:** analiza wymagań, architektura, model danych i migracje, logika biznesowa i kontrolery MVC, konteneryzacja Docker, konfiguracja CI/CD (GitHub Actions), testy automatyczne xUnit oraz weryfikacja wydajności i kopii zapasowej.
-- **Marcin Szychta *(uzupełnić faktyczny wkład przed oddaniem)*:** *(np. przegląd dokumentacji i makiet, uruchomienie kontenerowe na drugim środowisku, testy ręczne dostępności T-12, zrzuty ekranu Rysunki 5–11, przegląd Pull Requestów na GitHubie).*
+- **Marcin Szychta:** przegląd dokumentacji i makiet, uruchomienie aplikacji w środowisku lokalnym i kontenerowym, testy funkcjonalne interfejsu użytkownika (desktop, widok mobilny `360 px` oraz tryb wysokiego kontrastu), wykonanie zrzutów ekranu do dokumentacji (Rysunki 5–10) oraz aktualizacja dokumentacji końcowej w repozytorium GitHub.
 
 ### Informacja o wykorzystaniu narzędzi AI
 W trakcie prac projektowych wykorzystano asystenta AI jako narzędzie wspierające przy analizie wymagań, redakcji dokumentacji, generowaniu kodu szkieletowego widoków i testów oraz weryfikacji konfiguracji Docker/CI. Każdy fragment kodu, konfiguracji i dokumentacji został sprawdzony, przetestowany (19/19 testów automatycznych, weryfikacja CI oraz uruchomienie w Docker Compose) i przyjęty na odpowiedzialność autorów projektu.
@@ -235,7 +235,7 @@ builder.Services.AddControllersWithViews(options =>
 
 ![Ekran logowania z komunikatem walidacji](zrzuty/rys05-logowanie.png)
 
-*Rysunek 5. Ekran logowania `E-01` (z ogólnym komunikatem błędu) oraz odpowiedź JSON endpointu `/health`.*
+*Rysunek 5. Ekran logowania `E-01` z walidacją formularza (odpowiedź JSON endpointu `/health` przedstawiono w rozdziale 5 / `Raport-Testow.md`).*
 
 ---
 
@@ -375,7 +375,11 @@ EXPOSE 8080
 ENTRYPOINT ["dotnet", "HelpDesk.Web.dll"]
 ```
 
-*Rysunek 11. [MIEJSCE NA ZRZUT EKRANU] Przebieg zielonego potoku GitHub Actions (`.github/workflows/ci.yml`) oraz wynik `docker compose ps`.*
+![Przebieg potoku GitHub Actions CI](zrzuty/rys11-github-actions-run.png)
+
+![Stan kontenerów Docker Compose, użytkownik non-root i /health](zrzuty/rys11b-docker-compose.png)
+
+*Rysunek 11. Przebieg zielonego potoku GitHub Actions (`.github/workflows/ci.yml`) oraz stan kontenerów `docker compose ps`, proces non-root (`uid=1654`) i odpowiedź endpointu `/health`.*
 
 ---
 
@@ -456,13 +460,13 @@ Wszystkie wymagania obowiązkowe (`WF-01`–`WF-15`, `WN-01`–`WN-07`, `WN-09`,
 - **Rysunek 2.** Diagram związków encji ERD (`docs/diagramy/diagram-erd.svg`).
 - **Rysunek 3.** Diagram sekwencji UML procesu obsługi zgłoszenia (`docs/diagramy/diagram-sekwencji-procesu.svg`).
 - **Rysunek 4.** Makiety kluczowych ekranów `E-02`–`E-05` i mobile (`docs/makiety/makiety-helpdesk.html`).
-- **Rysunek 5.** Ekran logowania `E-01` i odpowiedź `/health` (`docs/zrzuty/rys05-logowanie.png`).
+- **Rysunek 5.** Ekran logowania `E-01` z komunikatem walidacji (`docs/zrzuty/rys05-logowanie.png`).
 - **Rysunek 6.** Pulpit `E-02` i Lista zgłoszeń `E-03` (desktop + mobile) (`docs/zrzuty/rys06-pulpit.png`, `rys06b-pulpit-mobile.png`).
 - **Rysunek 7.** Formularz nowego zgłoszenia `E-04` (`docs/zrzuty/rys07-nowe-zgloszenie.png`).
 - **Rysunek 8.** Szczegóły zgłoszenia `E-05` z komentarzami i rozwiązaniem (`docs/zrzuty/rys08-szczegoly-zgloszenia.png`).
 - **Rysunek 9.** Panel administracyjny: konta `E-06` i kategorie `E-07` (`docs/zrzuty/rys09-admin-konta.png`, `rys09b-admin-kategorie.png`).
 - **Rysunek 10.** Moje konto `E-08` oraz informacje/dostępność `E-09` w wysokim kontraście (`docs/zrzuty/rys10-moje-konto.png`, `rys10b-informacje-kontrast.png`).
-- **Rysunek 11.** Potok GitHub Actions CI oraz kontenery Docker Compose *(zrzut do wstawienia)*.
+- **Rysunek 11.** Potok GitHub Actions CI oraz kontenery Docker Compose (`docs/zrzuty/rys11-github-actions-run.png`, `rys11b-docker-compose.png`).
 - **Rysunek 12.** Mapa ekranów i przepływów nawigacyjnych aplikacji HelpDesk IT (rozdział 4).
 
 ### Spis listingów kodu
