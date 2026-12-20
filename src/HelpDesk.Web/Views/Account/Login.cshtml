@@ -25,7 +25,16 @@
 
     <div class="form-group">
       <label asp-for="Password"></label>
-      <input asp-for="Password" type="password" autocomplete="current-password" />
+      <div class="password-field">
+        <input asp-for="Password" type="password" autocomplete="current-password" />
+        <button type="button"
+                class="btn btn-outline btn-sm password-toggle"
+                aria-controls="Password"
+                aria-pressed="false"
+                aria-label="Pokaż hasło"
+                data-label-show="Pokaż hasło"
+                data-label-hide="Ukryj hasło">Pokaż</button>
+      </div>
       <span asp-validation-for="Password" class="field-error"></span>
     </div>
 

@@ -31,7 +31,16 @@
 
     <div class="form-group">
       <label asp-for="InitialPassword">Hasło początkowe (min. 8 znaków, duża/mała litera, cyfra i znak specjalny)</label>
-      <input asp-for="InitialPassword" type="password" autocomplete="new-password" />
+      <div class="password-field">
+        <input asp-for="InitialPassword" type="password" autocomplete="new-password" />
+        <button type="button"
+                class="btn btn-outline btn-sm password-toggle"
+                aria-controls="InitialPassword"
+                aria-pressed="false"
+                aria-label="Pokaż hasło początkowe"
+                data-label-show="Pokaż hasło początkowe"
+                data-label-hide="Ukryj hasło początkowe">Pokaż</button>
+      </div>
       <span asp-validation-for="InitialPassword" class="field-error"></span>
     </div>
 

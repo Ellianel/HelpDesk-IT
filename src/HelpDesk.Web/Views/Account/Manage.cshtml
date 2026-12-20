@@ -28,19 +28,46 @@
     <form asp-controller="Account" asp-action="Manage" method="post" novalidate>
       <div class="form-group">
         <label asp-for="CurrentPassword"></label>
-        <input asp-for="CurrentPassword" type="password" autocomplete="current-password" />
+        <div class="password-field">
+          <input asp-for="CurrentPassword" type="password" autocomplete="current-password" />
+          <button type="button"
+                  class="btn btn-outline btn-sm password-toggle"
+                  aria-controls="CurrentPassword"
+                  aria-pressed="false"
+                  aria-label="Pokaż aktualne hasło"
+                  data-label-show="Pokaż aktualne hasło"
+                  data-label-hide="Ukryj aktualne hasło">Pokaż</button>
+        </div>
         <span asp-validation-for="CurrentPassword" class="field-error"></span>
       </div>
 
       <div class="form-group">
         <label asp-for="NewPassword"></label>
-        <input asp-for="NewPassword" type="password" autocomplete="new-password" />
+        <div class="password-field">
+          <input asp-for="NewPassword" type="password" autocomplete="new-password" />
+          <button type="button"
+                  class="btn btn-outline btn-sm password-toggle"
+                  aria-controls="NewPassword"
+                  aria-pressed="false"
+                  aria-label="Pokaż nowe hasło"
+                  data-label-show="Pokaż nowe hasło"
+                  data-label-hide="Ukryj nowe hasło">Pokaż</button>
+        </div>
         <span asp-validation-for="NewPassword" class="field-error"></span>
       </div>
 
       <div class="form-group">
         <label asp-for="ConfirmNewPassword"></label>
-        <input asp-for="ConfirmNewPassword" type="password" autocomplete="new-password" />
+        <div class="password-field">
+          <input asp-for="ConfirmNewPassword" type="password" autocomplete="new-password" />
+          <button type="button"
+                  class="btn btn-outline btn-sm password-toggle"
+                  aria-controls="ConfirmNewPassword"
+                  aria-pressed="false"
+                  aria-label="Pokaż potwierdzenie hasła"
+                  data-label-show="Pokaż potwierdzenie hasła"
+                  data-label-hide="Ukryj potwierdzenie hasła">Pokaż</button>
+        </div>
         <span asp-validation-for="ConfirmNewPassword" class="field-error"></span>
       </div>
 

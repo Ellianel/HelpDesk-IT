@@ -48,5 +48,22 @@
         applyPreferences();
       });
     }
+
+    document.querySelectorAll('.password-toggle').forEach(function (btn) {
+      const targetId = btn.getAttribute('aria-controls');
+      const input = targetId ? document.getElementById(targetId) : null;
+      if (!input) return;
+
+      const labelShow = btn.dataset.labelShow || 'Pokaż hasło';
+      const labelHide = btn.dataset.labelHide || 'Ukryj hasło';
+
+      btn.addEventListener('click', function () {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(show));
+        btn.textContent = show ? 'Ukryj' : 'Pokaż';
+        btn.setAttribute('aria-label', show ? labelHide : labelShow);
+      });
+    });
   });
 })();
